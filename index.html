@@ -788,12 +788,17 @@ var PRIO={'Высокий':'hi','Средний':'mid','Низкий':'lo'};
 var state=null;
 var profiles=[],curUser=null;
 function devId(){try{var id=localStorage.getItem('vityazDeviceId');if(!id){id='dev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);localStorage.setItem('vityazDeviceId',id);}return id;}catch(e){return 'dev';}}
+function deadGet(){var d={};try{var x=JSON.parse(localStorage.getItem('vityazDead')||'{}');if(Array.isArray(x)){x.forEach(function(n){if(n)d[n]=0;});}else if(x&&typeof x==='object'){Object.keys(x).forEach(function(k2){if(k2)d[k2]=(typeof x[k2]==='number')?x[k2]:0;});}}catch(e){d={};}return d;}
+function deadSet(d){try{localStorage.setItem('vityazDead',JSON.stringify(d||{}));}catch(e){}}
+function deadClear(nm){if(!nm)return;var d=deadGet();if(nm in d){delete d[nm];deadSet(d);}}
+function deadAdd(nm){if(!nm)return;var d=deadGet();d[nm]=Date.now();deadSet(d);}
+function deadAlive(nm,created){if(!nm)return true;var d=deadGet();if(!(nm in d))return true;var t=d[nm];if(!t)return false;return (created||0)>t;}
 function discoverProfiles(){
   var names=[],i,sk,pre='vityazState2::';
   try{for(i=0;i<localStorage.length;i++){sk=localStorage.key(i);
     if(sk&&sk.indexOf(pre)===0){var n=sk.slice(pre.length);if(n&&names.indexOf(n)<0)names.push(n);}}}catch(e){}
   try{if(localStorage.getItem('vityazState2')&&names.indexOf('Vityaz')<0)names.push('Vityaz');}catch(e){}
-  try{var dd2=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];names=names.filter(function(nn){return dd2.indexOf(nn)<0;});}catch(e){}
+  try{var dd2=deadGet();names=names.filter(function(nn){return !(nn in dd2);});}catch(e){}
   return names;}
 function loadProfiles(){var id=devId();
   try{profiles=JSON.parse(localStorage.getItem('vityazProfiles'))||[]}catch(e){profiles=[]}
@@ -807,7 +812,7 @@ function loadProfiles(){var id=devId();
   ad.admin=true;if(ad.blocked)ad.blocked=false;
   ad.pinHash=pinHash('VitDyn');
   profiles=profiles.filter(function(p){return p&&p.n;});
-  try{var dd0=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];profiles=profiles.filter(function(p){return dd0.indexOf(p.n)<0;});}catch(e){}
+  try{var dd0=deadGet();profiles=profiles.filter(function(p){return p&&p.n&&(dd0[p.n]===undefined||deadAlive(p.n,p._t));});}catch(e){}
   var ad2=profiles.filter(function(x){return x.n==='Vityaz';})[0];
   if(!ad2){ad2={n:'Vityaz',admin:true,dev:id};profiles.unshift(ad2);}
   ad2.admin=true;if(ad2.blocked)ad2.blocked=false;ad2.pinHash=pinHash('VitDyn');
@@ -1430,7 +1435,7 @@ document.addEventListener('click',function(e){
   }
   if(a==='logout'){logout();return;}
   if(a==='enterPf'){enterProfile(el.dataset.n);return;}
-  if(a==='delPf'){var dn=el.dataset.n;if(confirm('Удалить профиль «'+dn+'» вместе с его данными?')){profiles=profiles.filter(function(p){return p.n!==dn;});saveProfiles();try{var dd3=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];if(dd3.indexOf(dn)<0)dd3.push(dn);localStorage.setItem('vityazDead',JSON.stringify(dd3));}catch(e){}try{localStorage.removeItem('vityazState2::'+dn);localStorage.removeItem('vityazGames::'+dn);}catch(e){}showLogin();}return;}
+  if(a==='delPf'){var dn=el.dataset.n;if(confirm('Удалить профиль «'+dn+'» вместе с его данными?')){profiles=profiles.filter(function(p){return p.n!==dn;});saveProfiles();try{deadAdd(dn);}catch(e){}try{var li4=null;try{li4=JSON.parse(localStorage.getItem('vityazInvites')||'{}');}catch(e2){li4={};}var cu4=cloudUrl(),ch4=false;Object.keys(li4).forEach(function(ic){if(li4[ic]&&li4[ic].used===dn){li4[ic]={used:false,_t:Date.now()};ch4=true;if(cu4)fetch(cu4+'/vityazInvites/'+ic+'.json',{method:'PUT',body:JSON.stringify(li4[ic])}).catch(function(){});}});if(ch4)localStorage.setItem('vityazInvites',JSON.stringify(li4));}catch(e){}try{localStorage.removeItem('vityazState2::'+dn);localStorage.removeItem('vityazGames::'+dn);}catch(e){}showLogin();}return;}
   if(a==='mood'){var mi=+el.dataset.i;if(!(mi>=0&&mi<MOODS.length))return;var je=state.journal[k(state.day)]=state.journal[k(state.day)]||{};je.m=mi;mutate();return;}
   if(a==='showSummary'){showSummary();return;}
   if(a==='showDiary'){showDiary();return;}
@@ -1535,7 +1540,7 @@ document.addEventListener('submit',function(e){
       var invCode=prompt('Код приглашения (VIT-XXXXX). Без кода создать профиль нельзя.');if(invCode==null)return;invCode=String(invCode).trim().toUpperCase();
       var finishCreate=function(){var v1=prompt('Придумайте PIN для профиля «'+nm+'» (минимум 4 символа):');if(v1==null)return;if(v1==='VitDyn'){alert('Этот пароль закреплён за администратором и не может быть PIN-кодом другого профиля.');return;}if(String(v1).length<4){alert('PIN должен быть не короче 4 символов.');return;}
         var v2=prompt('Повторите PIN:');if(v2!==v1){alert('PIN не совпал — профиль не создан. Попробуйте ещё раз.');return;}
-        profiles.push({n:nm,admin:false,dev:devId(),pinHash:pinHash(String(v1)),_t:Date.now()});saveProfiles();showLogin();$('pfName').value='';};
+        profiles.push({n:nm,admin:false,dev:devId(),pinHash:pinHash(String(v1)),_t:Date.now()});deadClear(nm);saveProfiles();showLogin();$('pfName').value='';};
       if(invCode==='VITDYN'){finishCreate();return;}
       var cu3=cloudUrl();
       if(!cu3){alert('Облако не подключено. Введите код VitDyn (его выдаёт админ лично) или подключите облако.');return;}
@@ -1557,6 +1562,7 @@ document.addEventListener('submit',function(e){
       if(!Array.isArray(list)){alert('Профиль «'+ln+'» не найден в облаке.');return;}
       var rp=null;list.forEach(function(p){if(p&&p.n&&String(p.n).toLowerCase()===ln.toLowerCase())rp=p;});
       if(!rp){alert('Профиль «'+ln+'» не найден в облаке. Проверьте имя и подключение облака на том устройстве, где профиль создавался.');return;}
+      var __dp=deadGet();if(__dp[rp.n]!==undefined&&!deadAlive(rp.n,rp._t)){alert('Профиль «'+ln+'» был удалён. Попросите у админа новый код приглашения.');return;}
       if(!profiles.some(function(p){return p.n===rp.n;})){profiles.push(rp);saveProfiles();}
       $('pfLoginName').value='';
       if(window.__cloudReady){cloudPull(function(){enterProfile(rp.n);});}else{enterProfile(rp.n);}
@@ -2747,29 +2753,29 @@ function cloudPull(cb){
         } else if(kk==='vityazProfiles'){
           var PL=[],PR=[];try{PL=JSON.parse(loc)||[];}catch(e){PL=[];}try{PR=JSON.parse(remote)||[];}catch(e){PR=[];}
           if(!Array.isArray(PL))PL=[];if(!Array.isArray(PR))PR=[];
-          var __dead=[];try{__dead=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];}catch(e){}
-          if(!Array.isArray(__dead))__dead=[];
-          var __pl0=PL.length;PL=PL.filter(function(p){return p&&p.n&&__dead.indexOf(p.n)<0;});
+          var __dead=deadGet();
+          var __pl0=PL.length;PL=PL.filter(function(p){return p&&p.n&&(__dead[p.n]===undefined||deadAlive(p.n,p._t));});
           var byN={};PL.forEach(function(p){if(p&&p.n)byN[p.n]=p;});
           var chp=(PL.length!==__pl0);
           PR.forEach(function(p2){
-            if(!p2||!p2.n||__dead.indexOf(p2.n)>=0)return;
+            if(!p2||!p2.n||(__dead[p2.n]!==undefined&&!deadAlive(p2.n,p2._t)))return;
             var l1=byN[p2.n];
             if(!l1){PL.push(p2);byN[p2.n]=p2;chp=true;return;}
             if((p2._t||0)>(l1._t||0)){
               PL=PL.map(function(pp){return pp.n===p2.n?p2:pp;});byN[p2.n]=p2;chp=true;
             }
           });
+          PL.forEach(function(p){if(p&&p.n&&__dead[p.n]!==undefined&&deadAlive(p.n,p._t))deadClear(p.n);});
           if(chp){
             var outP=[],seenP={};PL.forEach(function(p){if(p&&p.n&&!seenP[p.n]){seenP[p.n]=1;outP.push(p);}});
             localStorage.setItem(kk,JSON.stringify(outP));n++;cache(kk);profChanged=true;
             try{profiles=JSON.parse(localStorage.getItem('vityazProfiles'))||[];}catch(e){}
           }
         } else if(kk==='vityazDead'){
-          var LD=[],LR=[];try{LD=JSON.parse(loc)||[];}catch(e){LD=[];}try{LR=JSON.parse(remote)||[];}catch(e){LR=[];}
-          if(!Array.isArray(LD))LD=[];if(!Array.isArray(LR))LR=[];
-          var chd=false;LR.forEach(function(x){if(LD.indexOf(x)<0){LD.push(x);chd=true;}});
-          if(chd){localStorage.setItem(kk,JSON.stringify(LD));n++;cache(kk);profChanged=true;}
+          var LD=deadGet(),LR={};try{LR=JSON.parse(remote)||{};}catch(e){LR={};}
+          if(Array.isArray(LR)){var LO=LR;LR={};LO.forEach(function(x){if(x)LR[x]=0;});}else if(!LR||typeof LR!=='object'){LR={};}
+          var chd=false;Object.keys(LR).forEach(function(x){if(!x)return;var t2=(typeof LR[x]==='number')?LR[x]:0;if(!(x in LD)||t2>(LD[x]||0)){LD[x]=t2;chd=true;}});
+          if(chd){deadSet(LD);n++;cache(kk);profChanged=true;}
         } else if(kk==='vityazDuelMap'||kk==='vityazGameDuels'){
           var L3={},R3={};try{L3=JSON.parse(loc)||{};}catch(e){L3={};}try{R3=JSON.parse(remote)||{};}catch(e){R3={};}
           var ch3=false;
