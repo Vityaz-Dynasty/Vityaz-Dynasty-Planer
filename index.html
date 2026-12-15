@@ -792,7 +792,7 @@ function deadGet(){var d={};try{var x=JSON.parse(localStorage.getItem('vityazDea
 function deadSet(d){try{localStorage.setItem('vityazDead',JSON.stringify(d||{}));}catch(e){}}
 function deadClear(nm){if(!nm)return;var d=deadGet();if(nm in d){delete d[nm];deadSet(d);}}
 function deadAdd(nm){if(!nm)return;var d=deadGet();d[nm]=Date.now();deadSet(d);}
-function deadAlive(nm,created){if(!nm)return true;var d=deadGet();if(!(nm in d))return true;var t=d[nm];if(!t)return false;return (created||0)>t;}
+function deadAlive(nm,created){if(!nm)return true;var d=deadGet();if(!(nm in d))return true;return (created||0)>(d[nm]||0);}
 function discoverProfiles(){
   var names=[],i,sk,pre='vityazState2::';
   try{for(i=0;i<localStorage.length;i++){sk=localStorage.key(i);
