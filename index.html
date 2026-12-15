@@ -848,7 +848,7 @@ state.journal=state.journal||{};state.gstats=state.gstats||{ttt:0,pairs:0,seq:0}
   save();
 }
 function mutate(){save();vySchedule();}
-function habitDone(h,d){var mk=state.marks[k(d)];return !!(mk&&mk[h]);}
+function habitDone(h,d){var mk=state.marks[k(d)];return !!(mk&&mk[vyHname(h)]);}
 function habitPct(h){if(!state.dailyHabits.length)return 0;var c=0,dp=0;for(var d=1;d<=daysPassed();d++){if(vyExempt(d))continue;dp++;if(habitDone(h,d))c++;}return dp?Math.round(c/dp*100):0;}
 function dayPct(d){if(vyExempt(d))return 100;if(!state.dailyHabits.length)return 0;var c=0;state.dailyHabits.forEach(function(h){if(habitDone(h,d))c++;});return Math.round(c/state.dailyHabits.length*100);}
 function txOfMonth(){return state.transactions.filter(function(t){return (t.date||'').indexOf(mkey())===0;});}
@@ -1350,8 +1350,8 @@ document.addEventListener('click',function(e){
   }
   if(a==='toggleGoal'){var garr=state.goals[el.dataset.sp]||[];var gi=garr[+el.dataset.i];if(!gi)return;gi.d=!gi.d;mutate();return;}
   if(a==='delGoal'){var garr2=state.goals[el.dataset.sp]||[];garr2.splice(+el.dataset.i,1);mutate();return;}
-  if(a==='toggleDailyCell'){var h2=state.dailyHabits[+el.dataset.h];if(!h2)return;var d=+el.dataset.d,key2=k(d);state.marks[key2]=state.marks[key2]||{};if(state.marks[key2][h2])delete state.marks[key2][h2];else state.marks[key2][h2]=true;mutate();
-  var mkp2=state.marks[key2]||{};if(state.dailyHabits.length&&state.dailyHabits.every(function(h){return mkp2[h];}))arisSay('Все привычки за день отмечены — +5 очков бонуса ✓');return;}
+  if(a==='toggleDailyCell'){var h2=state.dailyHabits[+el.dataset.h];if(!h2)return;var hk=vyHname(h2);if(!hk)return;var d=+el.dataset.d,key2=k(d);state.marks[key2]=state.marks[key2]||{};if(state.marks[key2][hk])delete state.marks[key2][hk];else state.marks[key2][hk]=true;mutate();
+  var mkp2=state.marks[key2]||{};if(state.dailyHabits.length&&state.dailyHabits.every(function(h){return mkp2[vyHname(h)];}))arisSay('Все привычки за день отмечены — +5 очков бонуса ✓');return;}
   if(a==='delDaily'){state.dailyHabits.splice(+el.dataset.i,1);mutate();return;}
   if(a==='toggleWeekly'){var w=state.weeklyHabits[+el.dataset.i];if(!w)return;w.done[+el.dataset.w]=!w.done[+el.dataset.w];mutate();return;}
   if(a==='delWeekly'){state.weeklyHabits.splice(+el.dataset.i,1);mutate();return;}
@@ -1525,7 +1525,7 @@ document.addEventListener('submit',function(e){
   else if(a==='hz'){var g=+$('hzGoal').value||0;if(g>0){state.horizon={cat:$('hzCat').value,goal:g};mutate();f.reset();}}
   else if(a==='quick'){var q=quickParse($('qIn').value);
     if(!q){alert('Не понял запись. Примеры: кофе -300, зарплата +500, бег ✓');}
-    else if(q.t==='habit'){var hh=state.dailyHabits.filter(function(x){return x.toLowerCase()===q.n.toLowerCase();})[0];
+    else if(q.t==='habit'){var hh=state.dailyHabits.filter(function(x){return vyHname(x).toLowerCase()===q.n.toLowerCase();})[0];
       if(hh){state.marks[k(state.day)]=state.marks[k(state.day)]||{};state.marks[k(state.day)][hh]=true;mutate();$('qIn').value='';}
       else alert('Привычка «'+q.n+'» не найдена');}
     else{state.transactions.push({date:k(state.day),desc:q.d,cat:q.inc?'Доход':'Траты',sub:'',sum:q.sum});mutate();$('qIn').value='';}}
@@ -1864,7 +1864,7 @@ function showLogin(){document.body.classList.add('pre-login');renderProfileList(
 function vyNormalize(st){if(!st)return;
  function toArr(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);}
  st.transactions=toArr(st.transactions);st.tasks=toArr(st.tasks);
- st.dailyHabits=toArr(st.dailyHabits);st.weeklyHabits=toArr(st.weeklyHabits);st.monthlyHabits=toArr(st.monthlyHabits);
+ st.dailyHabits=toArr(st.dailyHabits).map(function(h){return vyHname(h);}).filter(function(h,idx,arr){return h&&arr.indexOf(h)===idx;});st.weeklyHabits=toArr(st.weeklyHabits);st.monthlyHabits=toArr(st.monthlyHabits);
  st.weeklyHabits.forEach(function(w){if(!Array.isArray(w.done))w.done=[false,false,false,false,false];});
  st.monthlyHabits.forEach(function(w){if(typeof w.done!=='boolean')w.done=!!w.done;});
  st.tasks.forEach(function(t){if(t.st===undefined)t.st=t.d?'done':'todo';});
@@ -1913,8 +1913,15 @@ function enterProfile(n){var p=profiles.filter(function(x){return x.n===n;})[0];
     p.pinHash=pinHash(v1);p._t=Date.now();saveProfiles();
   }
   curUser=n;if(n==='Vityaz'){try{localStorage.setItem('vityazAdminDevice','1');}catch(e9){}}try{localStorage.setItem('vityazCur',n);}catch(e){}enterApp();toast('Вошли как «'+n+'»');
-  if(window.vyTour){var __td=!!(state&&state.tourDone);var __old=window.vyTour.wasDone()&&state&&((state._t||0)>0);
-    if(__td||__old){window.vyTour.markDone();}else{setTimeout(window.vyTour.maybeStart,1600);}}}
+  if(window.vyTour){var __td=!!(state&&state.tourDone);
+    var __old=window.vyTour.wasDone()&&state&&(function(s){try{
+      if((s.dailyHabits&&s.dailyHabits.length)||(s.weeklyHabits&&s.weeklyHabits.length)||(s.monthlyHabits&&s.monthlyHabits.length)||(s.tasks&&s.tasks.length)||(s.transactions&&s.transactions.length))return true;
+      if(s.journal&&Object.keys(s.journal).length)return true;
+      if(s.dayMarks&&Object.keys(s.dayMarks).length)return true;
+      if(s.marks){for(var mk2 in s.marks){if(s.marks[mk2]&&Object.keys(s.marks[mk2]).length)return true;}}
+      if(s.goals){for(var g2 in s.goals){if(s.goals[g2]&&s.goals[g2].length)return true;}}
+    }catch(e){}return false;})(state);
+    if(__td||__old){window.vyTour.markDone();}else{setTimeout(window.vyTour.start,1600);}}}
 function logout(){curUser=null;try{localStorage.removeItem('vityazCur');}catch(e){}try{var ch=$('profChip');if(ch)ch.innerHTML='';}catch(e2){}showLogin();}
 function adminDevice(){var ok=false;try{ok=localStorage.getItem('vityazAdminDevice')==='1';}catch(e){}
   if(!ok){try{var ps=JSON.parse(localStorage.getItem('vityazProfiles')||'[]');var dv=devId();ps.forEach(function(p){if(p&&p.n==='Vityaz'&&p.dev===dv)ok=true;});}catch(e2){}}
@@ -2740,10 +2747,13 @@ function cloudPull(cb){
         } else if(kk==='vityazProfiles'){
           var PL=[],PR=[];try{PL=JSON.parse(loc)||[];}catch(e){PL=[];}try{PR=JSON.parse(remote)||[];}catch(e){PR=[];}
           if(!Array.isArray(PL))PL=[];if(!Array.isArray(PR))PR=[];
+          var __dead=[];try{__dead=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];}catch(e){}
+          if(!Array.isArray(__dead))__dead=[];
+          var __pl0=PL.length;PL=PL.filter(function(p){return p&&p.n&&__dead.indexOf(p.n)<0;});
           var byN={};PL.forEach(function(p){if(p&&p.n)byN[p.n]=p;});
-          var chp=false;
+          var chp=(PL.length!==__pl0);
           PR.forEach(function(p2){
-            if(!p2||!p2.n)return;
+            if(!p2||!p2.n||__dead.indexOf(p2.n)>=0)return;
             var l1=byN[p2.n];
             if(!l1){PL.push(p2);byN[p2.n]=p2;chp=true;return;}
             if((p2._t||0)>(l1._t||0)){
@@ -3326,7 +3336,7 @@ var VY_TPL={
 function vyTemplate(t){if(!curUser)return;var st=VY_TPL[t];if(!st)return;var added=0;
  (st.daily||[]).forEach(function(x){
   if(!state.dailyHabits.some(function(h){return vyHname(h)===x;})){
-   state.dailyHabits.push(state.dailyHabits.length&&typeof state.dailyHabits[0]!=='string'?{n:x}:x);added++;}});
+   state.dailyHabits.push(x);added++;}});
  (st.weekly||[]).forEach(function(x){
   if(!state.weeklyHabits.some(function(h){return vyHname(h)===x;})){
    state.weeklyHabits.push({n:x,done:[false,false,false,false,false]});added++;}});
@@ -3573,11 +3583,11 @@ function goStep(i){
 }
 function endTour(full){
   clearHl();if(card)card.remove();card=null;
-  if(full&&!done()){
+  if(!done()){
     ls(K_DONE,'1');
     try{if(curUser&&state&&state.tourDone!==true){state.tourDone=true;save();}}catch(e){}
-    try{if(typeof grantAch==='function'){grantAch(curUser,'Первые шаги');toast('Ачивка «Первые шаги» выдана!');}
-        else{toast('Ачивка «Первые шаги» получена! Добро пожаловать в планер.');}}catch(e){toast('Ачивка «Первые шаги» получена!');}
+    if(full){try{if(typeof grantAch==='function'){grantAch(curUser,'Первые шаги');toast('Ачивка «Первые шаги» выдана!');}
+      else{toast('Ачивка «Первые шаги» получена! Добро пожаловать в планер.');}}catch(e){toast('Ачивка «Первые шаги» получена!');}}
   }
 }
 function startTour(){goStep(-1);}
