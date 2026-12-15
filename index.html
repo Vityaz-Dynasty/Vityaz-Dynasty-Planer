@@ -607,6 +607,9 @@ button{touch-action:manipulation}
     <form data-form="pf" class="row-form" style="justify-content:center">
       <input id="pfName" class="grow" placeholder="Имя нового профиля"><button class="btn" type="submit">✦ Создать профиль</button>
     </form>
+    <form data-form="pfin" class="row-form" style="justify-content:center;margin-top:8px">
+      <input id="pfLoginName" class="grow" placeholder="Имя существующего профиля"><button class="btn btn-ghost" type="submit">→ Войти в профиль</button>
+    </form>
     <p class="hint" id="loginHint"></p>
   </div>
 </div>
@@ -1373,9 +1376,10 @@ document.addEventListener('click',function(e){
     if(!/^https:\/\/.+\.firebaseio\.com$/.test(v)&&!/^(https:\/\/.+)$/.test(v)){alert('Вставьте адрес базы вида https://ваш-проект-default-rtdb.firebaseio.com');return;}
     try{localStorage.setItem('vityazCloudUrl',v);}catch(e){}
     window.__cloudReady=true;
-    cloudPull(function(ok){
+    cloudPull(function(ok,denied){
       if(ok){cloudPush();cloudStatRender();setTimeout(function(){location.reload();},400);}
-      else{alert('Не удалось связаться с базой. Проверьте адрес и правила Realtime Database (read/write: true).');cloudStatRender();}
+      else if(denied==='denied'){alert('База отвечает отказом доступа. Откройте консоль Firebase → Realtime Database → вкладка «Правила» и опубликуйте: {"rules":{".read":true,".write":true}}');cloudStatRender();}
+      else{alert('Не удалось связаться с базой. Проверьте адрес базы и интернет.');cloudStatRender();}
     });
     return;
   }
@@ -1516,6 +1520,21 @@ document.addEventListener('submit',function(e){
       var v1=prompt('Придумайте PIN для профиля «'+nm+'» (минимум 4 символа):');if(v1==null)return;if(v1==='VitDyn'){alert('Этот пароль закреплён за администратором и не может быть PIN-кодом другого профиля.');return;}if(String(v1).length<4){alert('PIN должен быть не короче 4 символов.');return;}
       var v2=prompt('Повторите PIN:');if(v2!==v1){alert('PIN не совпал — профиль не создан. Попробуйте ещё раз.');return;}
       profiles.push({n:nm,admin:false,dev:devId(),pinHash:pinHash(String(v1))});saveProfiles();showLogin();$('pfName').value='';}}}
+  else if(a==='pfin'){var ln=$('pfLoginName').value.trim();
+    if(!ln){alert('Введите имя профиля.');return;}
+    var lp=profiles.filter(function(p){return p.n.toLowerCase()===ln.toLowerCase();})[0];
+    if(lp){$('pfLoginName').value='';enterProfile(lp.n);return;}
+    var cu2=cloudUrl();
+    if(!cu2){alert('На этом устройстве профиля «'+ln+'» нет. Подключите облако с тем же адресом, что на основном устройстве, — и вход по имени сработает.');return;}
+    fetch(cu2+'/vityazProfiles.json').then(function(r){return r.json();}).then(function(list){
+      if(!Array.isArray(list)){alert('Профиль «'+ln+'» не найден в облаке.');return;}
+      var rp=null;list.forEach(function(p){if(p&&p.n&&String(p.n).toLowerCase()===ln.toLowerCase())rp=p;});
+      if(!rp){alert('Профиль «'+ln+'» не найден в облаке. Проверьте имя и подключение облака на том устройстве, где профиль создавался.');return;}
+      if(!profiles.some(function(p){return p.n===rp.n;})){profiles.push(rp);saveProfiles();}
+      $('pfLoginName').value='';
+      if(window.__cloudReady){cloudPull(function(){enterProfile(rp.n);});}else{enterProfile(rp.n);}
+    }).catch(function(){alert('Не удалось связаться с базой. Проверьте адрес облака и интернет.');});
+  }
 });
 document.addEventListener('input',function(e){
   var el=e.target.closest('[data-in]');if(!el)return;
@@ -1814,7 +1833,7 @@ function boot(){loadProfiles();
   try{for(var pk=localStorage.length-1;pk>=0;pk--){var pk2=localStorage.key(pk);if(pk2&&pk2.indexOf('vityazRankMax::')===0)localStorage.removeItem(pk2);}}catch(e){}
   curUser=null;showLogin();}
 function showLogin(){document.body.classList.add('pre-login');renderProfileList();
-  var h=$('loginHint');if(h)h.textContent=profiles.length?'Выберите свой профиль, чтобы войти.':'На этом устройстве профилей пока нет — создайте первый профиль ниже.';}
+  var h=$('loginHint');if(h)h.textContent=profiles.length?'Выберите профиль из списка или войдите по имени ниже — при подключённом облаке найдётся и профиль с другого устройства.':'Профилей на устройстве нет — создайте первый или войдите по имени, если подключено облако.';}
 function vyNormalize(st){if(!st)return;
  function toArr(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);}
  st.transactions=toArr(st.transactions);st.tasks=toArr(st.tasks);
@@ -1874,7 +1893,7 @@ function updateProfileChip(){var p=profiles.filter(function(x){return x.n===curU
   var h='<span class="pf-ava">'+esc((curUser||'').charAt(0).toUpperCase())+'</span><span>'+esc(curUser||'')+(curUser===vyChamp()?' 👑':'')+(p.admin?' <i class="pf-adm">админ</i>':'')+(curUser?' <i class="rank-badge sm">'+rankOf(totalPoints()).r[1]+'</i>':'')+'</span>';
   var chip=$('profChip');if(chip)chip.innerHTML=h;
   var sp=$('setProf');if(sp)sp.innerHTML=h;
-  var si=$('setProfInfo');if(si)si.textContent='Активный профиль: «'+curUser+'»'+(p.admin?' — администратор':'')+'. Профили привязаны к этому устройству и не видны другим пользователям.';}
+  var si=$('setProfInfo');if(si)si.textContent='Активный профиль: «'+curUser+'»'+(p.admin?' — администратор':'')+'. Профили этого устройства видны в списке входа; чужой профиль можно открыть по имени, если подключено общее облако.';}
 
 function initSelects(){
   var sel=$('tCat');if(sel&&!sel.options.length){CATS.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});}
@@ -2645,12 +2664,14 @@ function cloudPush(cb){
   var u=cloudUrl();if(!u){if(cb)cb(false);return;}
   var o={};cloudKeys().forEach(function(k){var v=null;try{v=localStorage.getItem(k);}catch(e){}
     if(v!=null){try{o[k]=JSON.parse(v);}catch(e){o[k]=v;}}});
-  try{fetch(u+'/.json',{method:'PUT',body:JSON.stringify(o)}).then(function(){if(cb)cb(true);}).catch(function(){if(cb)cb(false);});}
+  try{fetch(u+'/.json',{method:'PATCH',body:JSON.stringify(o)}).then(function(){if(cb)cb(true);}).catch(function(){if(cb)cb(false);});}
   catch(e){if(cb)cb(false);}
 }
 function cloudPull(cb){
   var u=cloudUrl();if(!u){if(cb)cb(false);return;}
   try{fetch(u+'/.json').then(function(r){return r.json();}).then(function(d){
+    if(d&&d.error){if(cb)cb(false,'denied');return;}
+    if(d===null||d===undefined){if(cb)cb(true,0);return;}
     if(!d){if(cb)cb(false);return;}
     var ks=cloudKeys(),n=0;Object.keys(d).forEach(function(kk){
       if(ks.indexOf(kk)<0)return;
