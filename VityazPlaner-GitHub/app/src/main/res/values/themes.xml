@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.VityazPlaner" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:statusBarColor">#1B1035</item>
+        <item name="android:navigationBarColor">#1B1035</item>
+        <item name="android:windowBackground">#1B1035</item>
+    </style>
+</resources>
