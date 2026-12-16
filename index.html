@@ -603,7 +603,7 @@ button{touch-action:manipulation}
   <div class="login-card">
     <svg viewBox="0 0 64 40"><path d="M4 33 L10 11 L20 23 L32 3 L44 23 L54 11 L60 33 Z" fill="#d4af37"/><rect x="6" y="34" width="52" height="5" rx="2" fill="#d4af37"/><circle cx="10" cy="9" r="2.6" fill="#d4af37"/><circle cx="32" cy="2.5" r="2.6" fill="#d4af37"/><circle cx="54" cy="9" r="2.6" fill="#d4af37"/></svg>
     <div class="login-t">VITYAZ DYNASTY</div>
-    <div class="login-sub">вход в планер · v9.3</div>
+    <div class="login-sub">вход в планер · v9.4</div>
     <div id="pfList"></div>
     <form data-form="pf" class="row-form" style="justify-content:center">
       <input id="pfName" class="grow" placeholder="Имя нового профиля"><button class="btn" type="submit">✦ Создать профиль</button>
@@ -1869,6 +1869,8 @@ function renderGameDuels(){if(!curUser)return;var m=gMap();
     }
     el.innerHTML=h;});}
 function clAdminVis(){var on=false;try{on=adminDevice();}catch(e){}
+  var pre=false;try{pre=document.body.classList.contains('pre-login');}catch(eP){}
+  if(on&&!pre&&curUser!=='Vityaz')on=false;
   ['clAdminA','clAdminB'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=on?'':'none';});
   var ab=document.getElementById('admClBtn');if(ab)ab.style.display=on?'':'none';}
 function admClToLogin(){var c=document.getElementById('cloudCard');if(!c)return;if(!c._place){c._place=c.parentNode;c._next=c.nextSibling;}var lc=document.querySelector('.login-card');if(lc)lc.appendChild(c);toast('Панель облака открыта на экране входа');}
