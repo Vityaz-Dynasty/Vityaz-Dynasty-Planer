@@ -611,7 +611,7 @@ button{touch-action:manipulation}
     <form data-form="pfin" class="row-form" style="justify-content:center;margin-top:8px">
       <input id="pfLoginName" class="grow" placeholder="Имя существующего профиля"><button class="btn btn-ghost" type="submit">→ Войти в профиль</button>
     </form>
-    <p class="hint" id="loginHint"></p>
+    <p class="hint" id="loginHint"></p><div id="cloudMount" style="display:none;width:100%"></div>
   </div>
 </div>
 <div class="wrap" id="app">
@@ -728,7 +728,7 @@ button{touch-action:manipulation}
     <p class="hint" id="curDate"></p>
     <p class="hint">При каждом открытии сайта автоматически подставляется сегодняшний день — все цифры пересчитываются сразу. Выбранный месяц не сбрасывается, если вы меняли его вручную.</p>
   </div>
-  <div class="card"><h4>☁ Облако (Firebase)</h4>
+  <div id="cloudHome"><div class="card" id="cloudCard"><h4>☁ Облако (Firebase)</h4>
     <div class="row-form">
       <input class="gname" id="cloudUrlInp" placeholder="https://ваш-проект-default-rtdb.firebaseio.com">
       <button type="button" class="btn" data-act="cloudSave">☁ Подключить</button>
@@ -738,7 +738,7 @@ button{touch-action:manipulation}
     <div class="row-form"><button type="button" class="btn" data-act="rulesShow">🔒 Правила базы</button><button type="button" class="btn" data-act="migrate9">📦 Миграция в v9</button><button type="button" class="btn" data-act="codes9">🗝 Коды доступа</button></div>
     <p class="hint" id="cloudStat"></p>
     <p class="hint">Подключите базу, чтобы профили, вклады, уведомления, объявления и дуэли были одинаковы на всех устройствах.</p>
-  </div>
+  </div></div>
   <div class="card"><h4>Копия данных</h4>
     <div class="row-form">
       <button type="button" class="btn" data-act="exportState">⬇ Сохранить копию (JSON)</button>
@@ -1872,6 +1872,18 @@ function boot(){loadProfiles();
   try{for(var pk=localStorage.length-1;pk>=0;pk--){var pk2=localStorage.key(pk);if(pk2&&pk2.indexOf('vityazRankMax::')===0)localStorage.removeItem(pk2);}}catch(e){}
   curUser=null;showLogin();}
 function showLogin(){document.body.classList.add('pre-login');renderProfileList();
+  try{var home=$('cloudHome'),card=$('cloudCard'),bar=$('cloudMount');
+    if(home&&card&&bar){
+      if(card.parentNode!==home)home.insertBefore(card,home.firstChild);
+      var ob=$('cloudMountBtn');if(ob)ob.parentNode.removeChild(ob);
+      if(adminDevice()){var lb=document.createElement('button');lb.type='button';lb.id='cloudMountBtn';
+        lb.className='btn btn-ghost';lb.style.marginTop='10px';lb.textContent='⚙ Облако и миграция (админ)';
+        lb.onclick=function(){var c=$('cloudCard');if(c){bar.appendChild(c);bar.style.display='block';
+          try{cloudStatRender();}catch(e9){}try{c.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e8){}}};
+        bar.parentNode.insertBefore(lb,bar);
+      }
+    }
+  }catch(eL){}
   var h=$('loginHint');if(h)h.textContent=profiles.length?'Выберите профиль из списка или войдите по имени ниже — при подключённом облаке найдётся и профиль с другого устройства.':'Профилей на устройстве нет — создайте первый или войдите по имени, если подключено облако.';}
 function vyNormalize(st){if(!st)return;
  function toArr(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);}
@@ -1897,6 +1909,8 @@ function vyErr(where,e){if(e===undefined){e=where;where='скрипт';}try{cons
 function vyTO(fn,ms){setTimeout(function(){try{fn();}catch(e){vyErr(fn.name||'таймер',e);}},ms);}
 window.addEventListener('error',function(ev){vyErr('скрипт',ev.error||ev.message);});
 function enterApp(){document.body.classList.remove('pre-login');
+  try{var ch=$('cloudHome'),cc=$('cloudCard');if(ch&&cc&&cc.parentNode!==ch)ch.insertBefore(cc,ch.firstChild);
+    var cm=$('cloudMount');if(cm)cm.style.display='none';}catch(eB){}
   [resetGM,init,initSelects,renderAll,updateProfileChip,renderQuote,adminRender,maintCheck,checkRankUp,showNotice].forEach(function(fn){try{fn();}catch(e){vyErr(fn&&fn.name||'шаг входа',e);}});
   vyTO(arisRemind,900);vyTO(arisNotify,1700);vyTO(duelNotifyShow,2200);vyTO(vyBriefing,2600);vyTO(vyTourneyTick,3200);vyTO(vyAchCheck,3800);}
 function pinHash(x){var h=5381;x=String(x);for(var i=0;i<x.length;i++){h=((h<<5)+h+x.charCodeAt(i))>>>0;}return 'h'+h.toString(36);}
@@ -1905,7 +1919,7 @@ function pinOk(p,v){return p&&p.pinHash&&pinHash(v)===p.pinHash;}
 function enterProfile(n){var p=profiles.filter(function(x){return x.n===n;})[0];
   if(n==='Vityaz'){if(!p){toast('Профиль «Vityaz» не найден на этом устройстве. Подключите облако владельца — админ-профиль придёт с синхронизацией.');return;}p.admin=true;if(p.blocked)p.blocked=false;}
   if(!p){toast('Профиль «'+n+'» не найден. Вход — по имени и коду доступа (AC-…).');return;}
-  if(p&&!p.pinHash){var ac9=prompt('Профиль защищён кодом доступа (AC-…). Введите код:');if(!ac9)return;ac9=ac9.trim().toUpperCase();fbGet('vu/'+encodeURIComponent(ac9)+'/prof',function(pr){if(pr&&pr.pinHash&&pr.n===n){p.pinHash=pr.pinHash;acAdd(n,ac9);try{saveProfiles();}catch(e){}enterProfile(n);}else alert('Код не подошёл или профиль не найден.');});return;}
+  if(p&&!p.pinHash&&!adminDevice()){var ac9=prompt('Профиль защищён кодом доступа (AC-…). Введите код:');if(!ac9)return;ac9=ac9.trim().toUpperCase();fbGet('vu/'+encodeURIComponent(ac9)+'/prof',function(pr){if(pr&&pr.pinHash&&pr.n===n){p.pinHash=pr.pinHash;acAdd(n,ac9);try{saveProfiles();}catch(e){}enterProfile(n);}else alert('Код не подошёл или профиль не найден.');});return;}
   if(p.blocked&&!isAdmin()){alert('Профиль «'+n+'» заблокирован администратором.');return;}
   var lock=0,failKey='vityazPinFails::'+n;try{lock=+localStorage.getItem('vityazPinLock::'+n)||0;}catch(e){}
   if(lock>Date.now()){alert('Слишком много неверных попыток PIN. Подождите минуту.');return;}
