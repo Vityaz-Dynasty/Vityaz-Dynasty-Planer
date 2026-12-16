@@ -603,7 +603,7 @@ button{touch-action:manipulation}
   <div class="login-card">
     <svg viewBox="0 0 64 40"><path d="M4 33 L10 11 L20 23 L32 3 L44 23 L54 11 L60 33 Z" fill="#d4af37"/><rect x="6" y="34" width="52" height="5" rx="2" fill="#d4af37"/><circle cx="10" cy="9" r="2.6" fill="#d4af37"/><circle cx="32" cy="2.5" r="2.6" fill="#d4af37"/><circle cx="54" cy="9" r="2.6" fill="#d4af37"/></svg>
     <div class="login-t">VITYAZ DYNASTY</div>
-    <div class="login-sub">вход в планер · v9</div>
+    <div class="login-sub">вход в планер · v9.2</div>
     <div id="pfList"></div>
     <form data-form="pf" class="row-form" style="justify-content:center">
       <input id="pfName" class="grow" placeholder="Имя нового профиля"><button class="btn" type="submit">✦ Создать профиль</button>
@@ -611,7 +611,8 @@ button{touch-action:manipulation}
     <form data-form="pfin" class="row-form" style="justify-content:center;margin-top:8px">
       <input id="pfLoginName" class="grow" placeholder="Имя существующего профиля"><button class="btn btn-ghost" type="submit">→ Войти в профиль</button>
     </form>
-    <p class="hint" id="loginHint"></p><div id="cloudMount" style="display:none;width:100%"></div>
+    <p class="hint" id="loginHint"></p>
+    <div id="loginCloudBtnWrap" style="margin-top:10px;display:none"><button type="button" class="btn btn-ghost" id="loginCloudBtn">⚙ Облако и миграция (админ)</button></div>
   </div>
 </div>
 <div class="wrap" id="app">
@@ -728,7 +729,7 @@ button{touch-action:manipulation}
     <p class="hint" id="curDate"></p>
     <p class="hint">При каждом открытии сайта автоматически подставляется сегодняшний день — все цифры пересчитываются сразу. Выбранный месяц не сбрасывается, если вы меняли его вручную.</p>
   </div>
-  <div id="cloudHome"><div class="card" id="cloudCard"><h4>☁ Облако (Firebase)</h4>
+  <div class="card" id="cloudCard9"><h4>☁ Облако (Firebase)</h4>
     <div class="row-form">
       <input class="gname" id="cloudUrlInp" placeholder="https://ваш-проект-default-rtdb.firebaseio.com">
       <button type="button" class="btn" data-act="cloudSave">☁ Подключить</button>
@@ -738,7 +739,7 @@ button{touch-action:manipulation}
     <div class="row-form"><button type="button" class="btn" data-act="rulesShow">🔒 Правила базы</button><button type="button" class="btn" data-act="migrate9">📦 Миграция в v9</button><button type="button" class="btn" data-act="codes9">🗝 Коды доступа</button></div>
     <p class="hint" id="cloudStat"></p>
     <p class="hint">Подключите базу, чтобы профили, вклады, уведомления, объявления и дуэли были одинаковы на всех устройствах.</p>
-  </div></div>
+  </div>
   <div class="card"><h4>Копия данных</h4>
     <div class="row-form">
       <button type="button" class="btn" data-act="exportState">⬇ Сохранить копию (JSON)</button>
@@ -1871,19 +1872,22 @@ function renderGameDuels(){if(!curUser)return;var m=gMap();
 function boot(){loadProfiles();
   try{for(var pk=localStorage.length-1;pk>=0;pk--){var pk2=localStorage.key(pk);if(pk2&&pk2.indexOf('vityazRankMax::')===0)localStorage.removeItem(pk2);}}catch(e){}
   curUser=null;showLogin();}
+function cloudCardMove(toLogin){var c=document.getElementById('cloudCard9');if(!c)return;
+  if(toLogin){
+    if(!c._ph){c._ph={p:c.parentNode,n:c.nextSibling};}
+    var lc=document.querySelector('#loginScreen .login-card');if(!lc)return;
+    var w=document.getElementById('loginCloudBtnWrap');
+    if(w&&w.nextSibling!==c)lc.insertBefore(c,w.nextSibling);
+    c.style.display='';if(w)w.style.display='none';
+  }else{
+    try{if(c._ph&&c._ph.p){c._ph.p.insertBefore(c,c._ph.n);}}catch(e){}
+    c._ph=null;var w2=document.getElementById('loginCloudBtnWrap');if(w2)w2.style.display='';
+  }
+}
+document.addEventListener('click',function(e){var b=e.target.closest('#loginCloudBtn');if(!b)return;
+  cloudCardMove(true);try{cloudStatRender();}catch(e2){}});
 function showLogin(){document.body.classList.add('pre-login');renderProfileList();
-  try{var home=$('cloudHome'),card=$('cloudCard'),bar=$('cloudMount');
-    if(home&&card&&bar){
-      if(card.parentNode!==home)home.insertBefore(card,home.firstChild);
-      var ob=$('cloudMountBtn');if(ob)ob.parentNode.removeChild(ob);
-      if(adminDevice()){var lb=document.createElement('button');lb.type='button';lb.id='cloudMountBtn';
-        lb.className='btn btn-ghost';lb.style.marginTop='10px';lb.textContent='⚙ Облако и миграция (админ)';
-        lb.onclick=function(){var c=$('cloudCard');if(c){bar.appendChild(c);bar.style.display='block';
-          try{cloudStatRender();}catch(e9){}try{c.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e8){}}};
-        bar.parentNode.insertBefore(lb,bar);
-      }
-    }
-  }catch(eL){}
+  try{var wb=document.getElementById('loginCloudBtnWrap');if(wb)wb.style.display=adminDevice()?'':'none';}catch(e){}
   var h=$('loginHint');if(h)h.textContent=profiles.length?'Выберите профиль из списка или войдите по имени ниже — при подключённом облаке найдётся и профиль с другого устройства.':'Профилей на устройстве нет — создайте первый или войдите по имени, если подключено облако.';}
 function vyNormalize(st){if(!st)return;
  function toArr(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);}
@@ -1909,9 +1913,8 @@ function vyErr(where,e){if(e===undefined){e=where;where='скрипт';}try{cons
 function vyTO(fn,ms){setTimeout(function(){try{fn();}catch(e){vyErr(fn.name||'таймер',e);}},ms);}
 window.addEventListener('error',function(ev){vyErr('скрипт',ev.error||ev.message);});
 function enterApp(){document.body.classList.remove('pre-login');
-  try{var ch=$('cloudHome'),cc=$('cloudCard');if(ch&&cc&&cc.parentNode!==ch)ch.insertBefore(cc,ch.firstChild);
-    var cm=$('cloudMount');if(cm)cm.style.display='none';}catch(eB){}
   [resetGM,init,initSelects,renderAll,updateProfileChip,renderQuote,adminRender,maintCheck,checkRankUp,showNotice].forEach(function(fn){try{fn();}catch(e){vyErr(fn&&fn.name||'шаг входа',e);}});
+  try{cloudCardMove(false);}catch(e){}
   vyTO(arisRemind,900);vyTO(arisNotify,1700);vyTO(duelNotifyShow,2200);vyTO(vyBriefing,2600);vyTO(vyTourneyTick,3200);vyTO(vyAchCheck,3800);}
 function pinHash(x){var h=5381;x=String(x);for(var i=0;i<x.length;i++){h=((h<<5)+h+x.charCodeAt(i))>>>0;}return 'h'+h.toString(36);}
 var LEGACY_MASTER='h1nz3t37';
