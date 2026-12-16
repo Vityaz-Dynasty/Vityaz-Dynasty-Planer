@@ -603,7 +603,7 @@ button{touch-action:manipulation}
   <div class="login-card">
     <svg viewBox="0 0 64 40"><path d="M4 33 L10 11 L20 23 L32 3 L44 23 L54 11 L60 33 Z" fill="#d4af37"/><rect x="6" y="34" width="52" height="5" rx="2" fill="#d4af37"/><circle cx="10" cy="9" r="2.6" fill="#d4af37"/><circle cx="32" cy="2.5" r="2.6" fill="#d4af37"/><circle cx="54" cy="9" r="2.6" fill="#d4af37"/></svg>
     <div class="login-t">VITYAZ DYNASTY</div>
-    <div class="login-sub">вход в планер · v9.8</div>
+    <div class="login-sub">вход в планер · v9.8.1</div>
     <div id="pfList"></div>
     <form data-form="pf" class="row-form" style="justify-content:center">
       <input id="pfName" class="grow" placeholder="Имя нового профиля"><button class="btn" type="submit">✦ Создать профиль</button>
@@ -1904,7 +1904,7 @@ function boot(){loadProfiles();
   var lp=null;try{lp=localStorage.getItem('vityazLastPf');}catch(e){}
   if(lp){var pt=0;try{pt=+localStorage.getItem('vityazTrust::'+lp)||0;}catch(e){}
     var pp=profiles.filter(function(x){return x.n===lp;})[0];
-    if(pp&&!pp.blocked&&(Date.now()-pt<604800000)){curUser=lp;try{localStorage.setItem('vityazCur',lp);}catch(e){}document.body.classList.remove('pre-login');enterApp();}}}
+    if(pp&&!pp.blocked&&(Date.now()-pt<604800000)){curUser=lp;try{localStorage.setItem('vityazCur',lp);}catch(e){}setTimeout(function(){document.body.classList.remove('pre-login');try{enterApp();}catch(e9){vyErr('авто-вход',e9);}},0);}}}
 function showLogin(){document.body.classList.add('pre-login');renderProfileList();try{clAdminVis();}catch(e){}
   try{var lu=$('lgUrlIn');if(lu)lu.value=cloudUrl();var ls=$('lgCloudSt');if(ls)ls.textContent=cloudUrl()?('Облако подключено: '+cloudUrl()):'';}catch(e){}
   var h=$('loginHint');if(h)h.textContent=profiles.length?'Выберите профиль из списка или войдите по имени ниже — при подключённом облаке найдётся и профиль с другого устройства.':'Профилей на устройстве нет — создайте первый или войдите по имени, если подключено облако.';}
@@ -2228,7 +2228,7 @@ function showNotice(){if(!curUser)return;var n;try{n=JSON.parse(localStorage.get
 function vyInvListText(){var inv;try{inv=JSON.parse(localStorage.getItem('vityazInvites')||'{}');}catch(e){inv={};}
   var ks=Object.keys(inv).sort();if(!ks.length)return 'Кодов пока нет — создайте первые кнопкой выше.';
   return ks.map(function(c2){return c2+(inv[c2]&&inv[c2].used?(' — занят ('+inv[c2].used+')'):' — свободен');}).join('; ');}
-function adminRender(){var ac=$('adminCard');if(!isAdmin()){if(ac)ac.style.display='none';return;}if(ac)ac.style.display='';var sel=$('admPf');if(!sel)return;
+function adminRender(){if(typeof VY_BRANCHES==='undefined')return;var ac=$('adminCard');if(!isAdmin()){if(ac)ac.style.display='none';return;}if(ac)ac.style.display='';var sel=$('admPf');if(!sel)return;
   sel.innerHTML=profiles.map(function(p){return '<option value="'+esc(p.n)+'">'+esc(p.n)+(p.blocked?' 🔒':'')+(p.admin?' ·админ':'')+'</option>';}).join('');
   if(curUser&&profiles.some(function(p){return p.n===curUser;}))sel.value=curUser;
   var il=$('admInvList');if(il)il.textContent=vyInvListText();
@@ -3621,6 +3621,7 @@ function vyRenderAll(){if(!curUser)return;
  try{vyAchCheck();}catch(e){}}
 setInterval(function(){try{vyTourneyTick();}catch(e){}try{vyHarvest();}catch(e){}},60000);
 /* ==================== END VY ENGINE ==================== */
+if(curUser){setTimeout(function(){try{adminRender();}catch(e){}},0);}
 
 </script>
 <!-- боковое меню -->
