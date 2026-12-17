@@ -8,7 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vityaz Dynasty">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e3036'/%3E%3Cpath d='M32 9 55 32 32 55 9 32Z' fill='%23d4af37'/%3E%3Cpath d='M32 20 44 32 32 44 20 32Z' fill='%232e3036'/%3E%3C/svg%3E">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
 <title>Vityaz Dynasty — Планер</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -22,12 +24,12 @@
 body{margin:0;background:radial-gradient(circle at 50% 30%, #3a3d45, var(--bg) 70%);color:var(--text);
   font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
 #wm{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  pointer-events:none;z-index:0;opacity:.26;filter:drop-shadow(0 0 22px rgba(212,175,55,.3));color:var(--gold);text-align:center}
+  pointer-events:none !important;z-index:0 !important;opacity:.26;filter:drop-shadow(0 0 22px rgba(212,175,55,.3));color:var(--gold);text-align:center}
 #wm svg{width:300px;opacity:.8}
 #wm .wm-t{font-family:'Cinzel',Georgia,serif;font-size:52px;letter-spacing:.14em;margin-top:8px;
   background:linear-gradient(180deg,#f7e6a8,#d4af37);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;text-shadow:0 0 24px rgba(212,175,55,.35)}
-.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.wrap{position:relative;z-index:5;max-width:1200px;margin:0 auto;padding:20px 16px 60px}
 header{text-align:center;margin-bottom:8px}
 .logo svg{width:64px;height:44px;filter:drop-shadow(0 0 9px rgba(255,215,80,.55))}
 .logo h1{font-family:'Cinzel',Georgia,serif;font-weight:700;margin:6px 0 0;
@@ -177,12 +179,12 @@ tr.t_done td:nth-child(2){text-decoration:line-through}
   text-shadow:0 0 8px rgba(233,199,101,.95),0 0 16px rgba(212,175,55,.6);
   animation:sparkTw 4.5s ease-in-out infinite}
 @keyframes sparkTw{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
-#auras{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#auras{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .aura{position:absolute;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(212,175,55,.13),rgba(212,175,55,0) 70%);
   filter:blur(18px);animation:auraFloat ease-in-out infinite alternate}
 @keyframes auraFloat{from{transform:translate(-40px,-30px) scale(1)}to{transform:translate(50px,45px) scale(1.18)}}
-#waves{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#waves{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .wwrap{position:absolute;pointer-events:none}
 .wave{position:absolute;left:0;top:0;animation:waveMove linear infinite,wavePulse ease-in-out infinite}
 .wave.wv{animation-name:waveMoveY,wavePulse}
@@ -191,7 +193,7 @@ tr.t_done td:nth-child(2){text-decoration:line-through}
 @keyframes wavePulse{0%,100%{opacity:.85}50%{opacity:1}}
 .wave svg{display:block;width:100%;height:100%;
   filter:drop-shadow(0 0 3px rgba(255,236,170,.95)) drop-shadow(0 0 9px rgba(233,199,101,.9)) drop-shadow(0 0 22px rgba(212,175,55,.55))}
-#ffLayer{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#ffLayer{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .ff{position:absolute;pointer-events:none;animation:ffDrift ease-in-out infinite alternate}
 .ff i{display:block;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,#fff3c4 0%,#f0d060 45%,rgba(212,175,55,0) 72%);
@@ -200,7 +202,7 @@ tr.t_done td:nth-child(2){text-decoration:line-through}
 @keyframes ffDrift{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
 @keyframes ffFlick{from{opacity:.12;transform:scale(.7)}to{opacity:.95;transform:scale(1.3)}}
 /* плавающие золотые иконки */
-#iconLayer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#iconLayer{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .gicon{position:absolute;pointer-events:none;
   filter:drop-shadow(0 0 8px rgba(212,175,55,.5)) drop-shadow(0 0 18px rgba(212,175,55,.3));
   animation:iconDrift ease-in-out infinite alternate}
@@ -602,12 +604,23 @@ button{touch-action:manipulation}
   <div class="login-card">
     <svg viewBox="0 0 64 40"><path d="M4 33 L10 11 L20 23 L32 3 L44 23 L54 11 L60 33 Z" fill="#d4af37"/><rect x="6" y="34" width="52" height="5" rx="2" fill="#d4af37"/><circle cx="10" cy="9" r="2.6" fill="#d4af37"/><circle cx="32" cy="2.5" r="2.6" fill="#d4af37"/><circle cx="54" cy="9" r="2.6" fill="#d4af37"/></svg>
     <div class="login-t">VITYAZ DYNASTY</div>
-    <div class="login-sub">вход в планер</div>
+    <div class="login-sub">вход в планер · v9.8.2</div>
     <div id="pfList"></div>
     <form data-form="pf" class="row-form" style="justify-content:center">
       <input id="pfName" class="grow" placeholder="Имя нового профиля"><button class="btn" type="submit">✦ Создать профиль</button>
     </form>
+    <form data-form="pfin" class="row-form" style="justify-content:center;margin-top:8px">
+      <input id="pfLoginName" class="grow" placeholder="Имя существующего профиля"><button class="btn btn-ghost" type="submit">→ Войти в профиль</button>
+    </form>
     <p class="hint" id="loginHint"></p>
+    <div id="lgCloud">
+      <div class="row-form" style="justify-content:center">
+        <input id="lgUrlIn" class="grow" placeholder="https://ваш-проект-default-rtdb.firebaseio.com">
+        <button type="button" class="btn btn-ghost" data-act="lgCloudConn">☁ Подключить облако</button>
+      </div>
+      <p class="hint" id="lgCloudSt">Вставьте адрес базы, который выдал администратор, — ключ подтянется сам.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" id="admClBtn" style="display:none;margin-top:14px" data-act="admClOpen">⚙ Облако и миграция (админ)</button>
   </div>
 </div>
 <div class="wrap" id="app">
@@ -710,6 +723,8 @@ button{touch-action:manipulation}
     <div class="row-form"><button type="button" class="btn btn-ghost" data-act="admBlock">🔒 Заблокировать</button><button type="button" class="btn btn-ghost" data-act="admUnblock">🔓 Разблокировать</button><button type="button" class="btn btn-ghost" data-act="admResetRec">🎮 Сброс рекордов</button><button type="button" class="btn btn-ghost" data-act="admLogin">→ Войти как…</button></div>
     <div class="row-form"><select id="admAch"></select><button type="button" class="btn btn-ghost" data-act="admAchGive">★ Ачивка</button><button type="button" class="btn btn-ghost" data-act="admAchRevoke">✖ Снять ачивку</button></div>
     <div class="row-form"><input id="admNotice" class="grow" placeholder="Объявление для всех профилей"><button type="button" class="btn btn-ghost" data-act="admNoticeSend">📣 Объявить</button></div>
+    <div class="row-form"><input id="admInvCount" type="number" value="5" min="1" max="10" style="width:70px" title="Сколько кодов создать"><button type="button" class="btn btn-ghost" data-act="admInvGen">🎟 Пригласить нового</button></div>
+    <p class="hint" id="admInvList"></p>
     <div class="row-form"><button type="button" class="btn btn-ghost" data-act="admMaint" id="admMaintBtn">🔧 Техобслуживание</button><span class="hint" id="admMaintSt"></span></div>
     <div class="row-form"><button type="button" class="btn btn-ghost" data-act="admExport">⬇ Данные профиля (JSON)</button></div>
     <div class="row-form"><button type="button" class="btn btn-ghost" data-act="admClearDuelHist">🧹 История дуэлей</button><button type="button" class="btn btn-ghost" data-act="admClearTour">🧹 Турнир</button><button type="button" class="btn btn-ghost" data-act="admClearAllGame">🔥 Вся игровая история</button></div>
@@ -722,14 +737,16 @@ button{touch-action:manipulation}
     <p class="hint" id="curDate"></p>
     <p class="hint">При каждом открытии сайта автоматически подставляется сегодняшний день — все цифры пересчитываются сразу. Выбранный месяц не сбрасывается, если вы меняли его вручную.</p>
   </div>
-  <div class="card"><h4>☁ Облако (Firebase)</h4>
+  <div class="card" id="cloudCard"><h4>☁ Облако (Firebase)</h4>
     <div class="row-form">
       <input class="gname" id="cloudUrlInp" placeholder="https://ваш-проект-default-rtdb.firebaseio.com">
       <button type="button" class="btn" data-act="cloudSave">☁ Подключить</button>
       <button type="button" class="btn danger" data-act="cloudOff">⏏ Отключить</button>
     </div>
+    <div class="row-form" id="clAdminA" style="display:none"><input class="gname" id="apiKeyInp" placeholder="Ключ веб-API Firebase (AIza...)"><button type="button" class="btn" data-act="apiKeySave">🔑 Сохранить ключ</button></div>
+    <div class="row-form" id="clAdminB" style="display:none"><button type="button" class="btn" data-act="rulesShow">🔒 Правила базы</button><button type="button" class="btn" data-act="migrate9">📦 Миграция в v9</button><button type="button" class="btn" data-act="codes9">🗝 Коды доступа</button><button type="button" class="btn" data-act="shareConn">📤 Данные для подключения</button></div>
     <p class="hint" id="cloudStat"></p>
-    <p class="hint">Подключите базу, чтобы профили, вклады, уведомления, объявления и дуэли были одинаковы на всех устройствах.</p>
+    <p class="hint">Подключите базу здесь или на экране входа — чтобы профили, вклады, уведомления, объявления и дуэли были одинаковы на всех устройствах. Ключ веб-API нужен только администратору, он подтянется из базы сам.</p>
   </div>
   <div class="card"><h4>Копия данных</h4>
     <div class="row-form">
@@ -782,36 +799,40 @@ var PRIO={'Высокий':'hi','Средний':'mid','Низкий':'lo'};
 var state=null;
 var profiles=[],curUser=null;
 function devId(){try{var id=localStorage.getItem('vityazDeviceId');if(!id){id='dev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);localStorage.setItem('vityazDeviceId',id);}return id;}catch(e){return 'dev';}}
+function deadGet(){var d={};try{var x=JSON.parse(localStorage.getItem('vityazDead')||'{}');if(Array.isArray(x)){x.forEach(function(n){if(n)d[n]=0;});}else if(x&&typeof x==='object'){Object.keys(x).forEach(function(k2){if(k2)d[k2]=(typeof x[k2]==='number')?x[k2]:0;});}}catch(e){d={};}return d;}
+function deadSet(d){try{localStorage.setItem('vityazDead',JSON.stringify(d||{}));}catch(e){}}
+function deadClear(nm){if(!nm)return;var d=deadGet();if(nm in d){delete d[nm];deadSet(d);}}
+function deadAdd(nm){if(!nm)return;var d=deadGet();d[nm]=Date.now();deadSet(d);}
+function deadAlive(nm,created){if(!nm)return true;var d=deadGet();if(!(nm in d))return true;return (created||0)>(d[nm]||0);}
 function discoverProfiles(){
   var names=[],i,sk,pre='vityazState2::';
   try{for(i=0;i<localStorage.length;i++){sk=localStorage.key(i);
     if(sk&&sk.indexOf(pre)===0){var n=sk.slice(pre.length);if(n&&names.indexOf(n)<0)names.push(n);}}}catch(e){}
-  try{if(localStorage.getItem('vityazState2')&&names.indexOf('Vityaz')<0)names.push('Vityaz');}catch(e){}
-  try{var dd2=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];names=names.filter(function(nn){return dd2.indexOf(nn)<0;});}catch(e){}
+  try{if(localStorage.getItem('vityazState2')&&names.indexOf('Vityaz')<0&&adminDevice())names.push('Vityaz');}catch(e){}
+  try{var dd2=deadGet();names=names.filter(function(nn){return !(nn in dd2);});}catch(e){}
   return names;}
 function loadProfiles(){var id=devId();
   try{profiles=JSON.parse(localStorage.getItem('vityazProfiles'))||[]}catch(e){profiles=[]}
   if(!Array.isArray(profiles))profiles=[];
   var seen={},out=[];
-  profiles.forEach(function(p){if(!p||!p.n||seen[p.n])return;seen[p.n]=1;if(!p.dev)p.dev=id;out.push(p);});
-  discoverProfiles().forEach(function(n){if(!seen[n]){seen[n]=1;out.push({n:n,admin:n==='Vityaz',dev:id});}});
+  profiles.forEach(function(p){if(!p||!p.n||seen[p.n])return;seen[p.n]=1;if(!p.dev&&p.n!=='Vityaz')p.dev=id;out.push(p);});
+  discoverProfiles().forEach(function(n){if(!seen[n]){seen[n]=1;var q={n:n,admin:n==='Vityaz'};if(n!=='Vityaz')q.dev=id;out.push(q);}});
   profiles=out;
   var ad=profiles.filter(function(x){return x.n==='Vityaz';})[0];
-  if(!ad){ad={n:'Vityaz',admin:true,dev:id};profiles.unshift(ad);}
-  ad.admin=true;if(ad.blocked)ad.blocked=false;
-  ad.pinHash=pinHash('VitDyn');
+  if(ad){ad.admin=true;if(ad.blocked)ad.blocked=false;if(ad.pinHash===LEGACY_MASTER){if(adminDevice()){delete ad.pinHash;}}}
+
   profiles=profiles.filter(function(p){return p&&p.n;});
-  try{var dd0=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];profiles=profiles.filter(function(p){return dd0.indexOf(p.n)<0;});}catch(e){}
+  try{var dd0=deadGet();profiles=profiles.filter(function(p){return p&&p.n&&(dd0[p.n]===undefined||deadAlive(p.n,p._t));});}catch(e){}
   var ad2=profiles.filter(function(x){return x.n==='Vityaz';})[0];
-  if(!ad2){ad2={n:'Vityaz',admin:true,dev:id};profiles.unshift(ad2);}
-  ad2.admin=true;if(ad2.blocked)ad2.blocked=false;ad2.pinHash=pinHash('VitDyn');
+  if(ad2){ad2.admin=true;if(ad2.blocked)ad2.blocked=false;}
   profiles.forEach(function(p){if(p.admin&&p.blocked)p.blocked=false;});
-  profiles.forEach(function(p){if(p.n!=='Vityaz'&&p.pinHash&&p.pinHash===pinHash('VitDyn')){delete p.pinHash;}});
+  profiles.forEach(function(p){if(p.n!=='Vityaz'&&p.pinHash&&p.pinHash===LEGACY_MASTER){delete p.pinHash;}});
   saveProfiles();}
 function saveProfiles(){try{localStorage.setItem('vityazProfiles',JSON.stringify(profiles));}catch(e){}}
 function ukey(){return 'vityazState2::'+curUser;}
 function gkey(){return 'vityazGames::'+curUser;}
-function save(){try{localStorage.setItem(ukey(),JSON.stringify(state));}catch(e){}}
+var __lastProbe=null;
+function save(){try{var pr=JSON.stringify(state,function(kk,v){return kk==='_t'?undefined:v;});if(pr!==__lastProbe){state._t=Date.now();__lastProbe=pr;}localStorage.setItem(ukey(),JSON.stringify(state));}catch(e){}}
 function dim(){return new Date(state.year,state.month,0).getDate();}
 function k(d){return state.year+'-'+String(state.month).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
 function mkey(){return state.year+'-'+String(state.month).padStart(2,'0');}
@@ -824,7 +845,7 @@ function init(){
   var s=null;
   try{s=localStorage.getItem(ukey());}catch(e){}
   
-  if(s){try{state=JSON.parse(s);}catch(e){}}
+  if(s){try{state=JSON.parse(s);}catch(e){}__lastProbe=JSON.stringify(state,function(kk,v){return kk==='_t'?undefined:v;});}
   if(!state){var t=new Date();
     state={year:t.getFullYear(),month:t.getMonth()+1,day:t.getDate(),goals:{},
       dailyHabits:[],
@@ -841,7 +862,7 @@ state.journal=state.journal||{};state.gstats=state.gstats||{ttt:0,pairs:0,seq:0}
   save();
 }
 function mutate(){save();vySchedule();}
-function habitDone(h,d){var mk=state.marks[k(d)];return !!(mk&&mk[h]);}
+function habitDone(h,d){var mk=state.marks[k(d)];return !!(mk&&mk[vyHname(h)]);}
 function habitPct(h){if(!state.dailyHabits.length)return 0;var c=0,dp=0;for(var d=1;d<=daysPassed();d++){if(vyExempt(d))continue;dp++;if(habitDone(h,d))c++;}return dp?Math.round(c/dp*100):0;}
 function dayPct(d){if(vyExempt(d))return 100;if(!state.dailyHabits.length)return 0;var c=0;state.dailyHabits.forEach(function(h){if(habitDone(h,d))c++;});return Math.round(c/state.dailyHabits.length*100);}
 function txOfMonth(){return state.transactions.filter(function(t){return (t.date||'').indexOf(mkey())===0;});}
@@ -1343,8 +1364,8 @@ document.addEventListener('click',function(e){
   }
   if(a==='toggleGoal'){var garr=state.goals[el.dataset.sp]||[];var gi=garr[+el.dataset.i];if(!gi)return;gi.d=!gi.d;mutate();return;}
   if(a==='delGoal'){var garr2=state.goals[el.dataset.sp]||[];garr2.splice(+el.dataset.i,1);mutate();return;}
-  if(a==='toggleDailyCell'){var h2=state.dailyHabits[+el.dataset.h];if(!h2)return;var d=+el.dataset.d,key2=k(d);state.marks[key2]=state.marks[key2]||{};if(state.marks[key2][h2])delete state.marks[key2][h2];else state.marks[key2][h2]=true;mutate();
-  var mkp2=state.marks[key2]||{};if(state.dailyHabits.length&&state.dailyHabits.every(function(h){return mkp2[h];}))arisSay('Все привычки за день отмечены — +5 очков бонуса ✓');return;}
+  if(a==='toggleDailyCell'){var h2=state.dailyHabits[+el.dataset.h];if(!h2)return;var hk=vyHname(h2);if(!hk)return;var d=+el.dataset.d,key2=k(d);state.marks[key2]=state.marks[key2]||{};if(state.marks[key2][hk])delete state.marks[key2][hk];else state.marks[key2][hk]=true;mutate();
+  var mkp2=state.marks[key2]||{};if(state.dailyHabits.length&&state.dailyHabits.every(function(h){return mkp2[vyHname(h)];}))arisSay('Все привычки за день отмечены — +5 очков бонуса ✓');return;}
   if(a==='delDaily'){state.dailyHabits.splice(+el.dataset.i,1);mutate();return;}
   if(a==='toggleWeekly'){var w=state.weeklyHabits[+el.dataset.i];if(!w)return;w.done[+el.dataset.w]=!w.done[+el.dataset.w];mutate();return;}
   if(a==='delWeekly'){state.weeklyHabits.splice(+el.dataset.i,1);mutate();return;}
@@ -1368,14 +1389,37 @@ document.addEventListener('click',function(e){
   if(a==='diffNow'){diffNow();return;}
   if(a==='hzRecalc'){if(state.horizon){var cSel=$('hzCatSel');if(cSel)state.horizon.cat=cSel.value;mutate();}return;}
   if(a==='hzNew'){state.horizon=null;mutate();return;}
-  if(a==='cloudSave'){
+  if(a==='lgCloudConn'){
+    var lv7=($('lgUrlIn')||{value:''}).value.trim().replace(/\/+$/,'');
+    if(!/^https:\/\//.test(lv7)){alert('Вставьте адрес базы вида https://ваш-проект-default-rtdb.firebaseio.com');return;}
+    try{localStorage.setItem('vityazCloudUrl',lv7);}catch(e){}
+    var st7=$('lgCloudSt');if(st7)st7.textContent='Подключаюсь: забираю ключ из базы…';
+    fbAutoKey(function(okk){
+      if(!okk){if(st7)st7.textContent='База не отвечает или ключ ещё не опубликован — попросите администратора выполнить миграцию.';return;}
+      cloudPull(function(ok2,denied){
+        if(ok2){window.__cloudReady=true;cloudPush();if(st7)st7.textContent='Облако подключено ✓ Обновляю…';setTimeout(function(){location.reload();},700);}
+        else if(denied==='denied'){if(st7)st7.textContent='Отказ доступа: администратор должен опубликовать правила v9.7 в консоли Firebase.';}
+        else{if(st7)st7.textContent='Не удалось связаться с базой. Проверьте адрес и интернет.';}
+      });
+    });
+    return;}
+    if(a==='shareConn'){
+    var uu=cloudUrl();if(!uu){alert('Сначала подключите облако в настройках.');return;}
+    alert('Отправьте участнику этот текст:\n\n'+uu+'\n\nЭто адрес базы. Вставьте его на экране входа в планер — ключ подтянется автоматически. Ключ веб-API участнику не нужен.');return;}
+    if(a==='apiKeySave'){try{localStorage.setItem('vityazApiKey',$('apiKeyInp').value.trim());}catch(e){}cloudStatRender();toast('Ключ сохранён ✓');return;}
+    if(a==='admClOpen'){admClToLogin();return;}
+    if(a==='rulesShow'){alert('Вставьте этот текст в Firebase → Realtime Database → Правила (Опубликовать):\n\n'+RULES9);return;}
+    if(a==='migrate9'){mig9();return;}
+    if(a==='codes9'){codesShow();return;}
+    if(a==='cloudSave'){
     var v=$('cloudUrlInp').value.trim().replace(/\/+$/,'');
     if(!/^https:\/\/.+\.firebaseio\.com$/.test(v)&&!/^(https:\/\/.+)$/.test(v)){alert('Вставьте адрес базы вида https://ваш-проект-default-rtdb.firebaseio.com');return;}
     try{localStorage.setItem('vityazCloudUrl',v);}catch(e){}
     window.__cloudReady=true;
-    cloudPull(function(ok){
+    cloudPull(function(ok,denied){
       if(ok){cloudPush();cloudStatRender();setTimeout(function(){location.reload();},400);}
-      else{alert('Не удалось связаться с базой. Проверьте адрес и правила Realtime Database (read/write: true).');cloudStatRender();}
+      else if(denied==='denied'){alert('База отвечает отказом доступа. Нажмите «Правила базы» в этой же панели и опубликуйте предложенный текст в консоли Firebase → Realtime Database.');cloudStatRender();}
+      else{alert('Не удалось связаться с базой. Проверьте адрес базы и интернет.');cloudStatRender();}
     });
     return;
   }
@@ -1422,7 +1466,7 @@ document.addEventListener('click',function(e){
   }
   if(a==='logout'){logout();return;}
   if(a==='enterPf'){enterProfile(el.dataset.n);return;}
-  if(a==='delPf'){var dn=el.dataset.n;if(confirm('Удалить профиль «'+dn+'» вместе с его данными?')){profiles=profiles.filter(function(p){return p.n!==dn;});saveProfiles();try{var dd3=JSON.parse(localStorage.getItem('vityazDead')||'[]')||[];if(dd3.indexOf(dn)<0)dd3.push(dn);localStorage.setItem('vityazDead',JSON.stringify(dd3));}catch(e){}try{localStorage.removeItem('vityazState2::'+dn);localStorage.removeItem('vityazGames::'+dn);}catch(e){}showLogin();}return;}
+  if(a==='delPf'){var dn=el.dataset.n;if(confirm('Удалить профиль «'+dn+'» вместе с его данными?')){profiles=profiles.filter(function(p){return p.n!==dn;});saveProfiles();try{deadAdd(dn);}catch(e){}try{var li4=null;try{li4=JSON.parse(localStorage.getItem('vityazInvites')||'{}');}catch(e2){li4={};}var cu4=cloudUrl(),ch4=false;Object.keys(li4).forEach(function(ic){if(li4[ic]&&li4[ic].used===dn){li4[ic]={used:false,_t:Date.now()};ch4=true;if(cu4)fbPutP('vpub/vityazInvites/'+ic,li4[ic]).catch(function(){});}});if(ch4)localStorage.setItem('vityazInvites',JSON.stringify(li4));}catch(e){}try{localStorage.removeItem('vityazState2::'+dn);localStorage.removeItem('vityazGames::'+dn);}catch(e){}showLogin();}return;}
   if(a==='mood'){var mi=+el.dataset.i;if(!(mi>=0&&mi<MOODS.length))return;var je=state.journal[k(state.day)]=state.journal[k(state.day)]||{};je.m=mi;mutate();return;}
   if(a==='showSummary'){showSummary();return;}
   if(a==='showDiary'){showDiary();return;}
@@ -1438,9 +1482,20 @@ document.addEventListener('click',function(e){
   if(a==='admLogin'){if(!isAdmin())return;var lSel=$('admPf');if(!lSel||!lSel.value)return;curUser=lSel.value;try{localStorage.setItem('vityazCur',curUser);}catch(e){}enterApp();toast('Вошли как «'+curUser+'»');return;}
   if(a==='admAchRevoke'){if(!isAdmin())return;var rvSel=$('admPf'),rvVal=$('admAch');if(!rvSel||!rvVal||!rvSel.value)return;revokeAch(rvSel.value,rvVal.value);return;}
   if(a==='admAchGive'){if(!isAdmin())return;var aSel=$('admPf'),aVal=$('admAch');if(!aSel||!aVal||!aSel.value)return;grantAch(aSel.value,aVal.value);toast('Ачивка «'+aVal.value+'» — профилю '+aSel.value);return;}
+  if(a==='admInvGen'){if(!isAdmin())return;var ic=$('admInvCount');var cnt=Math.max(1,Math.min(10,parseInt(ic&&ic.value)||5));
+    var inv={};try{inv=JSON.parse(localStorage.getItem('vityazInvites')||'{}');}catch(e){inv={};}
+    var ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';var made=[];
+    for(var q2=0;q2<cnt;q2++){var cc='VIT-';for(var w2=0;w2<5;w2++)cc+=ABC[Math.floor(Math.random()*ABC.length)];if(!inv[cc]){inv[cc]={used:'',_t:Date.now()};made.push(cc);}}
+    try{localStorage.setItem('vityazInvites',JSON.stringify(inv));}catch(e){}
+    try{cloudPush();}catch(e2){}
+    var elI=$('admInvList');if(elI)elI.textContent=made.length?('Новые коды: '+made.join(', ')):'Не удалось сгенерировать — все коды совпали, попробуйте ещё раз.';
+    if(made.length)toast('Создано кодов: '+made.length);return;}
   if(a==='admNoticeSend'){if(!isAdmin())return;var nIn=$('admNotice');if(!nIn)return;var nTxt=nIn.value.trim();if(!nTxt){toast('Введите текст объявления.');return;}
-    try{localStorage.setItem('vityazNotice',JSON.stringify({by:curUser,t:nTxt,m:Date.now()}));}catch(e){}
-    nIn.value='';toast('Объявление отправлено всем профилям.');return;}
+    var nm2=Date.now();
+    try{localStorage.setItem('vityazNotice',JSON.stringify({by:curUser,t:nTxt,m:nm2,_t:nm2}));}catch(e){}
+    if(curUser&&state){state.noticeSeen=state.noticeSeen||{};state.noticeSeen[nm2+'|'+nTxt]=1;save();}
+    nIn.value='';try{cloudPush();}catch(e2){}
+    toast('Объявление отправлено всем профилям.');return;}
   if(a==='admClearDuelHist'){if(!isAdmin())return;if(!confirm('Очистить всю историю дуэлей?'))return;try{localStorage.removeItem('vityazDuelHist');}catch(e){}try{vyRenderHist();}catch(e){}try{renderGames();}catch(e){}toast('История дуэлей очищена.');return;}
    if(a==='admClearTour'){if(!isAdmin())return;if(!confirm('Стереть текущий турнир: участников, раунды и чемпиона?'))return;try{localStorage.removeItem('vityazTourney');}catch(e){}try{vyRenderTourney();}catch(e){}try{renderRanks();}catch(e){}toast('Турнир стёрт.');return;}
    if(a==='admClearAllGame'){if(!isAdmin())return;if(!confirm('Удалить ВСЮ игровую историю: историю и активные дуэли, турнир, челленджи и рекорды игр всех профилей?'))return;['vityazDuelHist','vityazGameDuels','vityazChallenge','vityazTourney','vityazSgEvents'].forEach(function(kk){try{localStorage.removeItem(kk);}catch(e){}});try{var ps0=JSON.parse(localStorage.getItem('vityazProfiles')||'[]');(Array.isArray(ps0)?ps0:[]).forEach(function(p){var n=(typeof p==='string')?p:p.n;if(n){try{localStorage.removeItem('vityazGames::'+n);}catch(e){}}});}catch(e){}try{loadG();}catch(e){}try{vyRenderHist();}catch(e){}try{vyRenderTourney();}catch(e){}try{vyRenderChallenge();}catch(e){}try{renderRanks();}catch(e){}toast('Вся игровая история очищена.');return;}
@@ -1506,16 +1561,44 @@ document.addEventListener('submit',function(e){
   else if(a==='hz'){var g=+$('hzGoal').value||0;if(g>0){state.horizon={cat:$('hzCat').value,goal:g};mutate();f.reset();}}
   else if(a==='quick'){var q=quickParse($('qIn').value);
     if(!q){alert('Не понял запись. Примеры: кофе -300, зарплата +500, бег ✓');}
-    else if(q.t==='habit'){var hh=state.dailyHabits.filter(function(x){return x.toLowerCase()===q.n.toLowerCase();})[0];
+    else if(q.t==='habit'){var hh=state.dailyHabits.filter(function(x){return vyHname(x).toLowerCase()===q.n.toLowerCase();})[0];
       if(hh){state.marks[k(state.day)]=state.marks[k(state.day)]||{};state.marks[k(state.day)][hh]=true;mutate();$('qIn').value='';}
       else alert('Привычка «'+q.n+'» не найдена');}
     else{state.transactions.push({date:k(state.day),desc:q.d,cat:q.inc?'Доход':'Траты',sub:'',sum:q.sum});mutate();$('qIn').value='';}}
   else if(a==='pf'){var nm=$('pfName').value.trim();
     if(nm){if(profiles.some(function(p){return p.n===nm;}))alert('Профиль с таким именем уже есть');
       else{if(nm.toLowerCase()==='vityaz'){alert('Имя «Vityaz» закреплено за владельцем планера. Загрузите копию данных (JSON) или подключите облако, чтобы войти админом.');return;}
-      var v1=prompt('Придумайте PIN для профиля «'+nm+'» (минимум 4 символа):');if(v1==null)return;if(v1==='VitDyn'){alert('Этот пароль закреплён за администратором и не может быть PIN-кодом другого профиля.');return;}if(String(v1).length<4){alert('PIN должен быть не короче 4 символов.');return;}
-      var v2=prompt('Повторите PIN:');if(v2!==v1){alert('PIN не совпал — профиль не создан. Попробуйте ещё раз.');return;}
-      profiles.push({n:nm,admin:false,dev:devId(),pinHash:pinHash(String(v1))});saveProfiles();showLogin();$('pfName').value='';}}}
+      var invCode=prompt('Код приглашения (VIT-XXXXX). Без кода создать профиль нельзя.');if(invCode==null)return;invCode=String(invCode).trim().toUpperCase();
+      var finishCreate=function(){var v1=prompt('Придумайте PIN для профиля «'+nm+'» (минимум 4 символа):');if(v1==null)return;if(String(v1).length<4){alert('PIN должен быть не короче 4 символов.');return;}
+        var v2=prompt('Повторите PIN:');if(v2!==v1){alert('PIN не совпал — профиль не создан. Попробуйте ещё раз.');return;}
+        profiles.push({n:nm,admin:false,dev:devId(),pinHash:pinHash(String(v1)),_t:Date.now()});deadClear(nm);saveProfiles();var __ac=genAC();acAdd(nm,__ac);fbPut('vu/'+encodeURIComponent(__ac)+'/prof',{n:nm,pinHash:pinHash(String(v1))},null);try{var __st=null;__st=localStorage.getItem('vityazState2::'+nm);if(__st)fbPut('vu/'+encodeURIComponent(__ac)+'/state',JSON.parse(__st),null);}catch(e){}toast('Код доступа «'+nm+'»: '+__ac+' — запишите!');alert('Код доступа профиля «'+nm+'»: '+__ac+'\n\nЗапишите его — без кода вход с другого устройства невозможен.');showLogin();$('pfName').value='';};
+
+      var cu3=cloudUrl();
+      if(!cu3){alert('Облако не подключено — код приглашения проверить нельзя. Подключите облако в настройках.');return;}
+      fbGetP('vpub/vityazInvites').then(function(inv){
+        if(!inv||typeof inv!=='object'||!inv[invCode]){alert('Код не найден. Попросите у админа код VIT-XXXXX.');return;}
+        if(inv[invCode].used){alert('Код уже использован'+(inv[invCode].used&&inv[invCode].used!==true?(' профилем «'+inv[invCode].used+'»'):'')+'. Попросите у админа новый.');return;}
+        var rec={used:nm,_t:Date.now()};
+        fbPutP('vpub/vityazInvites/'+invCode,rec).then(function(){
+          try{var li=null;try{li=JSON.parse(localStorage.getItem('vityazInvites')||'{}');}catch(e){li={};}li[invCode]=rec;localStorage.setItem('vityazInvites',JSON.stringify(li));}catch(e2){}
+          finishCreate();}).catch(function(){finishCreate();});
+      }).catch(function(){alert('Не удалось проверить код — облако недоступно. Проверьте интернет.');});}}}
+  else if(a==='pfin'){var ln=$('pfLoginName').value.trim();
+    if(!ln){alert('Введите имя профиля.');return;}
+    var lp=profiles.filter(function(p){return p.n.toLowerCase()===ln.toLowerCase();})[0];
+    if(lp){$('pfLoginName').value='';enterProfile(lp.n);return;}
+    var cu2=cloudUrl();
+    if(!cu2){alert('На этом устройстве профиля «'+ln+'» нет. Подключите облако с тем же адресом, что на основном устройстве, — и вход по имени сработает.');return;}
+    fbGetP('vpub/vityazProfiles').then(function(list){
+      if(!Array.isArray(list)){alert('Профиль «'+ln+'» не найден в облаке.');return;}
+      var rp=null;list.forEach(function(p){if(p&&p.n&&String(p.n).toLowerCase()===ln.toLowerCase())rp=p;});
+      if(!rp){alert('Профиль «'+ln+'» не найден в облаке. Проверьте имя и подключение облака на том устройстве, где профиль создавался.');return;}
+      var __dp=deadGet();if(__dp[rp.n]!==undefined&&!deadAlive(rp.n,rp._t)){alert('Профиль «'+ln+'» был удалён. Попросите у админа новый код приглашения.');return;}
+      if(!profiles.some(function(p){return p.n===rp.n;})){profiles.push(rp);saveProfiles();}
+      $('pfLoginName').value='';
+      if(window.__cloudReady){cloudPull(function(){enterProfile(rp.n);});}else{enterProfile(rp.n);}
+    }).catch(function(){alert('Не удалось связаться с базой. Проверьте адрес облака и интернет.');});
+  }
 });
 document.addEventListener('input',function(e){
   var el=e.target.closest('[data-in]');if(!el)return;
@@ -1810,15 +1893,26 @@ function renderGameDuels(){if(!curUser)return;var m=gMap();
         h+='</div>';}
     }
     el.innerHTML=h;});}
+function clAdminVis(){var profAdmin=false;try{profAdmin=(curUser==='Vityaz');}catch(e){}
+  var devAdmin=false;try{devAdmin=adminDevice();}catch(e){}
+  ['clAdminA','clAdminB'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=profAdmin?'':'none';});
+  var ab=document.getElementById('admClBtn');if(ab)ab.style.display=devAdmin?'':'none';}
+function admClToLogin(){var c=document.getElementById('cloudCard');if(!c)return;if(!c._place){c._place=c.parentNode;c._next=c.nextSibling;}var lc=document.querySelector('.login-card');if(lc)lc.appendChild(c);toast('Панель облака открыта на экране входа');}
+function admClBack(){var c=document.getElementById('cloudCard');if(!c||!c._place)return;if(c._next&&c._next.parentNode===c._place)c._place.insertBefore(c,c._next);else c._place.appendChild(c);c._place=null;}
 function boot(){loadProfiles();
   try{for(var pk=localStorage.length-1;pk>=0;pk--){var pk2=localStorage.key(pk);if(pk2&&pk2.indexOf('vityazRankMax::')===0)localStorage.removeItem(pk2);}}catch(e){}
-  curUser=null;showLogin();}
-function showLogin(){document.body.classList.add('pre-login');renderProfileList();
-  var h=$('loginHint');if(h)h.textContent=profiles.length?'Выберите свой профиль, чтобы войти.':'На этом устройстве профилей пока нет — создайте первый профиль ниже.';}
+  curUser=null;showLogin();try{clAdminVis();}catch(e){}
+  var lp=null;try{lp=localStorage.getItem('vityazLastPf');}catch(e){}
+  if(lp){var pt=0;try{pt=+localStorage.getItem('vityazTrust::'+lp)||0;}catch(e){}
+    var pp=profiles.filter(function(x){return x.n===lp;})[0];
+    if(pp&&!pp.blocked&&(Date.now()-pt<604800000)){curUser=lp;try{localStorage.setItem('vityazCur',lp);}catch(e){}setTimeout(function(){document.body.classList.remove('pre-login');try{enterApp();}catch(e9){vyErr('авто-вход',e9);}},0);}}}
+function showLogin(){document.body.classList.add('pre-login');renderProfileList();try{clAdminVis();}catch(e){}
+  try{var lu=$('lgUrlIn');if(lu)lu.value=cloudUrl();var ls=$('lgCloudSt');if(ls)ls.textContent=cloudUrl()?('Облако подключено: '+cloudUrl()):'';}catch(e){}
+  var h=$('loginHint');if(h)h.textContent=profiles.length?'Выберите профиль из списка или войдите по имени ниже — при подключённом облаке найдётся и профиль с другого устройства.':'Профилей на устройстве нет — создайте первый или войдите по имени, если подключено облако.';}
 function vyNormalize(st){if(!st)return;
  function toArr(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);}
  st.transactions=toArr(st.transactions);st.tasks=toArr(st.tasks);
- st.dailyHabits=toArr(st.dailyHabits);st.weeklyHabits=toArr(st.weeklyHabits);st.monthlyHabits=toArr(st.monthlyHabits);
+ st.dailyHabits=toArr(st.dailyHabits).map(function(h){return vyHname(h);}).filter(function(h,idx,arr){return h&&arr.indexOf(h)===idx;});st.weeklyHabits=toArr(st.weeklyHabits);st.monthlyHabits=toArr(st.monthlyHabits);
  st.weeklyHabits.forEach(function(w){if(!Array.isArray(w.done))w.done=[false,false,false,false,false];});
  st.monthlyHabits.forEach(function(w){if(typeof w.done!=='boolean')w.done=!!w.done;});
  st.tasks.forEach(function(t){if(t.st===undefined)t.st=t.d?'done':'todo';});
@@ -1839,42 +1933,61 @@ function vyErr(where,e){if(e===undefined){e=where;where='скрипт';}try{cons
 function vyTO(fn,ms){setTimeout(function(){try{fn();}catch(e){vyErr(fn.name||'таймер',e);}},ms);}
 window.addEventListener('error',function(ev){vyErr('скрипт',ev.error||ev.message);});
 function enterApp(){document.body.classList.remove('pre-login');
-  [resetGM,init,initSelects,renderAll,updateProfileChip,renderQuote,adminRender,maintCheck,checkRankUp,showNotice].forEach(function(fn){try{fn();}catch(e){vyErr(fn&&fn.name||'шаг входа',e);}});
+  [resetGM,init,initSelects,renderAll,updateProfileChip,renderQuote,adminRender,maintCheck,clAdminVis,admClBack,checkRankUp,showNotice].forEach(function(fn){try{fn();}catch(e){vyErr(fn&&fn.name||'шаг входа',e);}});
   vyTO(arisRemind,900);vyTO(arisNotify,1700);vyTO(duelNotifyShow,2200);vyTO(vyBriefing,2600);vyTO(vyTourneyTick,3200);vyTO(vyAchCheck,3800);}
 function pinHash(x){var h=5381;x=String(x);for(var i=0;i<x.length;i++){h=((h<<5)+h+x.charCodeAt(i))>>>0;}return 'h'+h.toString(36);}
+var LEGACY_MASTER='h1nz3t37';
 function pinOk(p,v){return p&&p.pinHash&&pinHash(v)===p.pinHash;}
 function enterProfile(n){var p=profiles.filter(function(x){return x.n===n;})[0];
-  if(n==='Vityaz'){var pa=p;if(!pa){pa={n:'Vityaz',admin:true,dev:devId()};profiles.unshift(pa);saveProfiles();}pa.admin=true;pa.blocked=false;pa.pinHash=pinHash('VitDyn');p=pa;}
-  if(!p){toast('Профиль «'+n+'» не найден.');return;}
+  if(n==='Vityaz'){if(!p){if(adminDevice()){profiles.push({n:'Vityaz',admin:true,dev:devId()});try{saveProfiles();}catch(e){}p=profiles.filter(function(x){return x.n==='Vityaz';})[0];toast('Профиль «Vityaz» воссоздан на этом устройстве.');}else{toast('Профиль «Vityaz» не найден на этом устройстве. Подключите облако владельца — админ-профиль придёт с синхронизацией.');return;}}p.admin=true;if(p.blocked)p.blocked=false;}
+  if(!p){toast('Профиль «'+n+'» не найден. Вход — по имени и коду доступа (AC-…).');return;}
+  if(p&&!p.pinHash&&!adminDevice()&&p.dev!==devId()){var ac9=prompt('Профиль защищён кодом доступа (AC-…). Введите код:');if(!ac9)return;ac9=ac9.trim().toUpperCase();fbGet('vu/'+encodeURIComponent(ac9)+'/prof',function(pr){if(pr&&pr.n===n){p.pinHash=pr.pinHash;acAdd(n,ac9);try{saveProfiles();}catch(e){}enterProfile(n);}else alert('Код не подошёл или профиль не найден.');});return;}
   if(p.blocked&&!isAdmin()){alert('Профиль «'+n+'» заблокирован администратором.');return;}
   var lock=0,failKey='vityazPinFails::'+n;try{lock=+localStorage.getItem('vityazPinLock::'+n)||0;}catch(e){}
   if(lock>Date.now()){alert('Слишком много неверных попыток PIN. Подождите минуту.');return;}
-  if(p.pinHash&&p.pinHash===pinHash('VitDyn')&&n!=='Vityaz'){delete p.pinHash;saveProfiles();}
+  if(p.pinHash&&p.pinHash===LEGACY_MASTER&&n!=='Vityaz'){delete p.pinHash;saveProfiles();}
+  if(p.pinHash&&p.pinHash===LEGACY_MASTER&&n==='Vityaz'){if(adminDevice()){delete p.pinHash;saveProfiles();}else{alert('Профиль «Vityaz» защищён. Вход — только с устройства владельца или по его PIN.');return;}}
   if(p&&p.pinHash){
+    var tr=0;try{tr=+localStorage.getItem('vityazTrust::'+n)||0;}catch(e){}
+    if(Date.now()-tr<604800000){try{localStorage.setItem('vityazTrust::'+n,Date.now());localStorage.setItem('vityazLastPf',n);}catch(e){}curUser=n;if(n==='Vityaz'){try{localStorage.setItem('vityazAdminDevice','1');}catch(e9){}}try{localStorage.setItem('vityazCur',n);}catch(e){}enterApp();toast('Вошли как «'+n+'»');return;}
     var v=prompt('Введите PIN профиля «'+n+'»:');
     if(v==null)return;
-    if(v==='VitDyn'&&n!=='Vityaz'){toast('Мастер-пароль VitDyn работает только в профиле Vityaz.');return;}
-  if(!pinOk(p,v)&&!(n==='Vityaz'&&v==='VitDyn')){var f=0;try{f=+localStorage.getItem(failKey)||0;}catch(e){}f++;
+
+  if(!pinOk(p,v)){var f=0;try{f=+localStorage.getItem(failKey)||0;}catch(e){}f++;
       try{localStorage.setItem(failKey,f);}catch(e){}
       if(f>=3){try{localStorage.setItem('vityazPinLock::'+n,Date.now()+60000);localStorage.setItem(failKey,0);}catch(e){}
         alert('Неверный PIN. Вход заблокирован на минуту.');return;}
       alert('Неверный PIN. Попытка '+f+' из 3.');return;}
     try{localStorage.setItem(failKey,0);}catch(e){}
   } else if(p){
+    if(n==='Vityaz'&&!adminDevice()){alert('Профиль «Vityaz» защищён. Задать PIN можно только с устройства владельца.');return;}
     var v1=prompt('Для профиля «'+n+'» ещё не задан PIN. Придумайте его (минимум 4 символа):');
-    if(v1==null)return;if(v1==='VitDyn'){alert('Этот пароль закреплён за администратором и не может быть PIN-кодом другого профиля.');return;}if(String(v1).length<4){alert('PIN должен быть не короче 4 символов.');return;}
+    if(v1==null)return;if(String(v1).length<4){alert('PIN должен быть не короче 4 символов.');return;}
     var v2=prompt('Повторите PIN:');if(v2!==v1){alert('PIN не совпал. Вход отменён.');return;}
-    p.pinHash=pinHash(v1);saveProfiles();
+    p.pinHash=pinHash(v1);p._t=Date.now();saveProfiles();
   }
-  curUser=n;try{localStorage.setItem('vityazCur',n);}catch(e){}enterApp();toast('Вошли как «'+n+'»');}
-function logout(){curUser=null;try{localStorage.removeItem('vityazCur');}catch(e){}try{var ch=$('profChip');if(ch)ch.innerHTML='';}catch(e2){}showLogin();}
+  curUser=n;if(n==='Vityaz'){try{localStorage.setItem('vityazAdminDevice','1');}catch(e9){}}try{localStorage.setItem('vityazTrust::'+n,Date.now());localStorage.setItem('vityazLastPf',n);}catch(e){}curUser=n;if(n==='Vityaz'){try{localStorage.setItem('vityazAdminDevice','1');}catch(e9){}}try{localStorage.setItem('vityazCur',n);}catch(e){}enterApp();toast('Вошли как «'+n+'»');
+  if(window.vyTour){var __td=!!(state&&state.tourDone);
+    var __old=window.vyTour.wasDone()&&state&&(function(s){try{
+      if((s.dailyHabits&&s.dailyHabits.length)||(s.weeklyHabits&&s.weeklyHabits.length)||(s.monthlyHabits&&s.monthlyHabits.length)||(s.tasks&&s.tasks.length)||(s.transactions&&s.transactions.length))return true;
+      if(s.journal&&Object.keys(s.journal).length)return true;
+      if(s.dayMarks&&Object.keys(s.dayMarks).length)return true;
+      if(s.marks){for(var mk2 in s.marks){if(s.marks[mk2]&&Object.keys(s.marks[mk2]).length)return true;}}
+      if(s.goals){for(var g2 in s.goals){if(s.goals[g2]&&s.goals[g2].length)return true;}}
+    }catch(e){}return false;})(state);
+    if(__td||__old){window.vyTour.markDone();}else{setTimeout(window.vyTour.start,1600);}}}
+function logout(){curUser=null;try{localStorage.removeItem('vityazCur');localStorage.removeItem('vityazLastPf');}catch(e){}try{var ch=$('profChip');if(ch)ch.innerHTML='';}catch(e2){}showLogin();}
+function adminDevice(){var ok=false;try{ok=localStorage.getItem('vityazAdminDevice')==='1';}catch(e){}
+  // v9.8.2: админ-устройство — только по явному флагу (ставится после входа в «Vityaz» по коду),
+  // без эвристик по dev — иначе на чужом устройстве профиль админа признавался бы своим
+  return ok;}
 function renderProfileList(){var el=$('pfList');if(!el)return;
-  el.innerHTML=profiles.map(function(p){return '<div class="pf-row"><button type="button" class="pf-btn" data-act="enterPf" data-n="'+esc(p.n)+'"><span class="pf-ava">'+esc(p.n.charAt(0).toUpperCase())+'</span><span class="pf-nm">'+esc(p.n)+(p.n===vyChamp()?' 👑':'')+(p.admin?' <i class=\"pf-adm\">админ</i>':'')+(p.blocked?' <i class=\"pf-adm\">🔒</i>':'')+' <i class=\"rank-badge sm\">'+rankOf(profilePointsFor(p.n)).r[1]+'</i></span></button>'+(p.admin?'':'<button type="button" class="x" data-act="delPf" data-n="'+esc(p.n)+'" title="Удалить профиль">×</button>')+'</div>';}).join('');}
+  el.innerHTML=profiles.filter(function(p){return p.admin?adminDevice():(p.dev===devId()||!p.dev);}).map(function(p){return '<div class="pf-row"><button type="button" class="pf-btn" data-act="enterPf" data-n="'+esc(p.n)+'"><span class="pf-ava">'+esc(p.n.charAt(0).toUpperCase())+'</span><span class="pf-nm">'+esc(p.n)+(p.n===vyChamp()?' 👑':'')+(p.admin?' <i class=\"pf-adm\">админ</i>':'')+(p.blocked?' <i class=\"pf-adm\">🔒</i>':'')+' <i class=\"rank-badge sm\">'+rankOf(profilePointsFor(p.n)).r[1]+'</i></span></button>'+(p.admin?'':'<button type="button" class="x" data-act="delPf" data-n="'+esc(p.n)+'" title="Удалить профиль">×</button>')+'</div>';}).join('');}
 function updateProfileChip(){var p=profiles.filter(function(x){return x.n===curUser;})[0]||{n:curUser};
   var h='<span class="pf-ava">'+esc((curUser||'').charAt(0).toUpperCase())+'</span><span>'+esc(curUser||'')+(curUser===vyChamp()?' 👑':'')+(p.admin?' <i class="pf-adm">админ</i>':'')+(curUser?' <i class="rank-badge sm">'+rankOf(totalPoints()).r[1]+'</i>':'')+'</span>';
   var chip=$('profChip');if(chip)chip.innerHTML=h;
   var sp=$('setProf');if(sp)sp.innerHTML=h;
-  var si=$('setProfInfo');if(si)si.textContent='Активный профиль: «'+curUser+'»'+(p.admin?' — администратор':'')+'. Профили привязаны к этому устройству и не видны другим пользователям.';}
+  var si=$('setProfInfo');if(si)si.textContent='Активный профиль: «'+curUser+'»'+(p.admin?' — администратор':'')+'. Профили этого устройства видны в списке входа; чужой профиль можно открыть по имени, если подключено общее облако.';}
 
 function initSelects(){
   var sel=$('tCat');if(sel&&!sel.options.length){CATS.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});}
@@ -1935,7 +2048,8 @@ function renderAch(){var el=$('achWrap');if(!el||!curUser)return;var p=totalPoin
 function duelMap(){try{return JSON.parse(localStorage.getItem('vityazDuelMap'))||{};}catch(e){return {};}}
 function duelSave(m){try{localStorage.setItem('vityazDuelMap',JSON.stringify(m));}catch(e){}}
 function kShift(baseK,n){var p=baseK.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function duelScore(nm,aK,bK){try{var st=JSON.parse(localStorage.getItem('vityazState2::'+nm));if(!st||!st.marks)return 0;var c=0;Object.keys(st.marks).forEach(function(d){if(d>=aK&&d<=bK)c+=Object.keys(st.marks[d]).length;});return c;}catch(e){return 0;}}
+function duelScore(nm,aK,bK){var c=0;try{var st=JSON.parse(localStorage.getItem('vityazState2::'+nm));if(st&&st.marks){Object.keys(st.marks).forEach(function(d){if(d>=aK&&d<=bK)c+=Object.keys(st.marks[d]).length;});return c;}}catch(e){}
+  var mr9=mirGet(nm);if(mr9&&mr9.c){Object.keys(mr9.c).forEach(function(d){if(d>=aK&&d<=bK)c+=mr9.c[d];});}return c;}
 function duelNotify(to,txt){var m=duelMap();Object.keys(m).forEach(function(kk){var e=m[kk];if(kk===to||e.from===to){e.notif=e.notif||[];e.notif.push({to:to,txt:txt,ts:Date.now(),n:1});}});duelSave(m);}
 function duelCall(nm){if(nm===curUser){toast('Нельзя вызвать на дуэль самого себя.');return;}
   var m=duelMap();var busy=Object.keys(m).some(function(kk){var e=m[kk];return e.status==='pending'||e.status==='active';})&&(m[curUser]&&(m[curUser].status==='pending'||m[curUser].status==='active'));
@@ -2105,12 +2219,20 @@ function showDiary(){if(!curUser)return;var today=new Date();
   $('sumModal').classList.add('open');}
 function showNotice(){if(!curUser)return;var n;try{n=JSON.parse(localStorage.getItem('vityazNotice'));}catch(e){return;}if(!n||!n.t)return;
   var mark=n.m+'|'+n.t;
-  try{var sa=JSON.parse(localStorage.getItem('vityazNoticeSeenAll')||'{}');if(sa[mark])return;}catch(e){}
+  var seen=!!(state&&state.noticeSeen&&state.noticeSeen[mark]);
+  var sa=null;try{sa=JSON.parse(localStorage.getItem('vityazNoticeSeenAll')||'{}');}catch(e){sa=null;}
+  if(sa&&sa[mark])seen=true;
+  if(seen)return;
   var go=$('goldOv');if(go){var gb=$('gOvBy'),gt=$('gOvTxt');if(gb)gb.textContent='От '+(n.by||'админа');if(gt)gt.textContent=n.t;go.classList.add('on');}
-  try{var sa2=JSON.parse(localStorage.getItem('vityazNoticeSeenAll')||'{}');sa2[mark]=1;localStorage.setItem('vityazNoticeSeenAll',JSON.stringify(sa2));}catch(e){}}
-function adminRender(){var ac=$('adminCard');if(!isAdmin()){if(ac)ac.style.display='none';return;}if(ac)ac.style.display='';var sel=$('admPf');if(!sel)return;
+  if(state){state.noticeSeen=state.noticeSeen||{};state.noticeSeen[mark]=1;save();}
+  try{var sa2=sa||{};sa2[mark]=1;localStorage.setItem('vityazNoticeSeenAll',JSON.stringify(sa2));}catch(e){}}
+function vyInvListText(){var inv;try{inv=JSON.parse(localStorage.getItem('vityazInvites')||'{}');}catch(e){inv={};}
+  var ks=Object.keys(inv).sort();if(!ks.length)return 'Кодов пока нет — создайте первые кнопкой выше.';
+  return ks.map(function(c2){return c2+(inv[c2]&&inv[c2].used?(' — занят ('+inv[c2].used+')'):' — свободен');}).join('; ');}
+function adminRender(){if(typeof VY_BRANCHES==='undefined')return;var ac=$('adminCard');if(!isAdmin()){if(ac)ac.style.display='none';return;}if(ac)ac.style.display='';var sel=$('admPf');if(!sel)return;
   sel.innerHTML=profiles.map(function(p){return '<option value="'+esc(p.n)+'">'+esc(p.n)+(p.blocked?' 🔒':'')+(p.admin?' ·админ':'')+'</option>';}).join('');
   if(curUser&&profiles.some(function(p){return p.n===curUser;}))sel.value=curUser;
+  var il=$('admInvList');if(il)il.textContent=vyInvListText();
 
   var al=$('admAch');if(al)al.innerHTML=(function(){var a=[];VY_BRANCHES.forEach(function(br){br.items.forEach(function(it){if(a.indexOf(it[0])<0)a.push(it[0]);});});return a;})().map(function(t){return '<option>'+t+'</option>';}).join('');
   var li=$('admList');if(li)li.innerHTML=profiles.map(function(p){return esc(p.n)+' — '+profilePointsFor(p.n)+' очк. · '+rankOf(profilePointsFor(p.n)).r[1]+(p.blocked?' 🔒':'');}).join('<br>');}
@@ -2118,7 +2240,7 @@ function isAdmin(){if(curUser==='Vityaz')return true;var p=profiles.filter(funct
 
 /* ===== очки профиля по его сохранённому состоянию ===== */
 function profilePointsFor(nm){try{var s=JSON.parse(localStorage.getItem('vityazState2::'+nm));
-  if(!s||typeof s!=='object')return 0;var p=0;
+  if(!s||typeof s!=='object'){var mr9=mirGet(nm);return (mr9&&mr9.a)||0;}var p=0;
   Object.keys(s.marks||{}).forEach(function(d){p+=Object.keys(s.marks[d]).length;});
   (s.weeklyHabits||[]).forEach(function(w){p+=(w.done||[]).filter(Boolean).length*3;});
   (s.monthlyHabits||[]).forEach(function(w){if(w.done)p+=5;});
@@ -2566,7 +2688,7 @@ function daysPassedIn(y,m){var now=new Date(),dm=new Date(y,m,0).getDate();
   if(y===now.getFullYear()&&m===now.getMonth()+1)return now.getDate();return 0;}
 function monthPointsFor(nm,y,m){var bonus=adminBonusFor(nm);var st=null;
   try{st=JSON.parse(localStorage.getItem('vityazState2::'+nm));}catch(e){}
-  if(!st||typeof st!=='object')return bonus;
+  if(!st||typeof st!=='object'){var mr9=mirGet(nm);return bonus+(mr9&&mr9.p?mr9.p:0);}
   var p=0,pref=y+'-'+String(m).padStart(2,'0')+'-';
   Object.keys(st.marks||{}).forEach(function(d){if(d.indexOf(pref)===0)p+=Object.keys(st.marks[d]).length;});
   if(st.year===y&&st.month===m){(st.weeklyHabits||[]).forEach(function(w){p+=(w.done||[]).filter(Boolean).length*3;});(st.monthlyHabits||[]).forEach(function(w){if(w.done)p+=5;});}
@@ -2637,55 +2759,314 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 /* ===== облако Firebase (REST) ===== */
 function cloudUrl(){try{return (localStorage.getItem('vityazCloudUrl')||'').trim().replace(/\/+$/,'');}catch(e){return '';}}
 function cloudKeys(){
-  var ks=['vityazProfiles','vityazSgEvents','vityazNotice','vityazMaint','vityazDuelMap','vityazGameDuels','vityazTourney','vityazChallenge','vityazDuelHist'];
+  var ks=['vityazProfiles','vityazDead','vityazSgEvents','vityazNotice','vityazMaint','vityazDuelMap','vityazGameDuels','vityazTourney','vityazChallenge','vityazDuelHist','vityazInvites'];
   try{var ps=JSON.parse(localStorage.getItem('vityazProfiles')||'[]');ps.forEach(function(p){var n=(typeof p==='string')?p:p.n;if(n){ks.push('vityazState2::'+n);ks.push('vityazNotif::'+n);ks.push('vityazAch::'+n);ks.push('vityazAchOff::'+n);}});}catch(e){}
   return ks;
 }
 function cloudPush(cb){
   var u=cloudUrl();if(!u){if(cb)cb(false);return;}
-  var o={};cloudKeys().forEach(function(k){var v=null;try{v=localStorage.getItem(k);}catch(e){}
-    if(v!=null){try{o[k]=JSON.parse(v);}catch(e){o[k]=v;}}});
-  try{fetch(u+'/.json',{method:'PUT',body:JSON.stringify(o)}).then(function(){if(cb)cb(true);}).catch(function(){if(cb)cb(false);});}
+  window.__pushedCache=window.__pushedCache||{};
+  var o={},ch=false;cloudKeys().forEach(function(k){
+    var v=null;try{v=localStorage.getItem(k);}catch(e){}
+    if(v!=null){
+      if(window.__pushedCache[k]===v)return;
+      try{o[k]=JSON.parse(v);}catch(e){o[k]=v;}
+      ch=true;
+    }});
+  if(!ch){if(cb)cb(true);return;}
+  try{fetch(u+'/.json',{method:'PATCH',body:JSON.stringify(o)}).then(function(){
+    Object.keys(o).forEach(function(k2){try{window.__pushedCache[k2]=localStorage.getItem(k2);}catch(e){}});
+    if(cb)cb(true);}).catch(function(){if(cb)cb(false);});}
   catch(e){if(cb)cb(false);}
 }
 function cloudPull(cb){
   var u=cloudUrl();if(!u){if(cb)cb(false);return;}
   try{fetch(u+'/.json').then(function(r){return r.json();}).then(function(d){
+    if(d&&d.error){if(cb)cb(false,'denied');return;}
+    if(d===null||d===undefined){if(cb)cb(true,0);return;}
     if(!d){if(cb)cb(false);return;}
-    var ks=cloudKeys(),n=0;Object.keys(d).forEach(function(kk){
+    var ks=cloudKeys(),n=0,curReplaced=false,profChanged=false;
+    function cache(kk){window.__pushedCache=window.__pushedCache||{};try{window.__pushedCache[kk]=localStorage.getItem(kk);}catch(e){}}
+    Object.keys(d).forEach(function(kk){
       if(ks.indexOf(kk)<0)return;
       var loc=null;try{loc=localStorage.getItem(kk);}catch(e){}
       var remote=(typeof d[kk]==='string')?d[kk]:JSON.stringify(d[kk]);
-      if(loc==null){try{localStorage.setItem(kk,remote);n++;}catch(e){}return;}
+      if(loc==null){try{localStorage.setItem(kk,remote);n++;cache(kk);}catch(e){}return;}
       try{
-        if(kk==='vityazDuelMap'||kk==='vityazGameDuels'){
-          var L=JSON.parse(loc)||{},R=JSON.parse(remote)||{};var ch=false;
-          Object.keys(R).forEach(function(id){
-            var r2=R[id];if(!L[id]){L[id]=r2;ch=true;return;}
-            var a=L[id].notif||[],b3=r2.notif||[];
-            b3.forEach(function(x){if(!a.some(function(y){return y.ts===x.ts&&y.txt===x.txt&&y.to===x.to;}))a.push(x);});
-            L[id].notif=a;
-            if((r2.ts||0)>(L[id].ts||0)){L[id].status=r2.status;L[id].scores=r2.scores||L[id].scores;L[id].res=r2.res||L[id].res;L[id].ts=r2.ts;ch=true;}
+        if(kk.indexOf('vityazState2::')===0){
+          var L={},R={};try{L=JSON.parse(loc)||{};}catch(e){L={};}try{R=JSON.parse(remote)||{};}catch(e){R={};}
+          if((R._t||0)>(L._t||0)){
+            localStorage.setItem(kk,JSON.stringify(R));n++;cache(kk);
+            if(curUser&&kk===ukey())curReplaced=true;
+          }
+        } else if(kk==='vityazProfiles'){
+          var PL=[],PR=[];try{PL=JSON.parse(loc)||[];}catch(e){PL=[];}try{PR=JSON.parse(remote)||[];}catch(e){PR=[];}
+          if(!Array.isArray(PL))PL=[];if(!Array.isArray(PR))PR=[];
+          var __dead=deadGet();
+          var __pl0=PL.length;PL=PL.filter(function(p){return p&&p.n&&(__dead[p.n]===undefined||deadAlive(p.n,p._t));});
+          var byN={};PL.forEach(function(p){if(p&&p.n)byN[p.n]=p;});
+          var chp=(PL.length!==__pl0);
+          PR.forEach(function(p2){
+            if(!p2||!p2.n||(__dead[p2.n]!==undefined&&!deadAlive(p2.n,p2._t)))return;
+            var l1=byN[p2.n];
+            if(!l1){PL.push(p2);byN[p2.n]=p2;chp=true;return;}
+            if((p2._t||0)>(l1._t||0)){
+              var __p2=p2;
+              if(l1.pinHash){__p2={};for(var __k in p2)__p2[__k]=p2[__k];__p2.pinHash=l1.pinHash;}
+              PL=PL.map(function(pp){return pp.n===p2.n?__p2:pp;});byN[p2.n]=__p2;chp=true;
+            }
           });
-          if(ch){localStorage.setItem(kk,JSON.stringify(L));n++;}
+          PL.forEach(function(p){if(p&&p.n&&__dead[p.n]!==undefined&&deadAlive(p.n,p._t))deadClear(p.n);});
+          if(chp){
+            var outP=[],seenP={};PL.forEach(function(p){if(p&&p.n&&!seenP[p.n]){seenP[p.n]=1;outP.push(p);}});
+            localStorage.setItem(kk,JSON.stringify(outP));n++;cache(kk);profChanged=true;
+            try{profiles=JSON.parse(localStorage.getItem('vityazProfiles'))||[];}catch(e){}
+          }
+        } else if(kk==='vityazDead'){
+          var LD=deadGet(),LR={};try{LR=JSON.parse(remote)||{};}catch(e){LR={};}
+          if(Array.isArray(LR)){var LO=LR;LR={};LO.forEach(function(x){if(x)LR[x]=0;});}else if(!LR||typeof LR!=='object'){LR={};}
+          var chd=false;Object.keys(LR).forEach(function(x){if(!x)return;var t2=(typeof LR[x]==='number')?LR[x]:0;if(!(x in LD)||t2>(LD[x]||0)){LD[x]=t2;chd=true;}});
+          if(chd){deadSet(LD);n++;cache(kk);profChanged=true;}
+        } else if(kk==='vityazDuelMap'||kk==='vityazGameDuels'){
+          var L3={},R3={};try{L3=JSON.parse(loc)||{};}catch(e){L3={};}try{R3=JSON.parse(remote)||{};}catch(e){R3={};}
+          var ch3=false;
+          Object.keys(R3).forEach(function(id){
+            var r2=R3[id];if(!L3[id]){L3[id]=r2;ch3=true;return;}
+            var a=L3[id].notif||[],b3=r2.notif||[];
+            b3.forEach(function(x){if(!a.some(function(y){return y.ts===x.ts&&y.txt===x.txt&&y.to===x.to;}))a.push(x);});
+            L3[id].notif=a;
+            if((r2.ts||0)>(L3[id].ts||0)){L3[id].status=r2.status;L3[id].scores=r2.scores||L3[id].scores;L3[id].res=r2.res||L3[id].res;L3[id].ts=r2.ts;ch3=true;}
+          });
+          if(ch3){localStorage.setItem(kk,JSON.stringify(L3));n++;}
         } else if(kk.indexOf('vityazNotif::')===0){
-          var L2=[],R2=[];try{L2=JSON.parse(loc)||[];}catch(e){}try{R2=JSON.parse(remote)||[];}catch(e){}
+          var L2=[],R2=[];try{L2=JSON.parse(loc)||[];}catch(e){L2=[];}try{R2=JSON.parse(remote)||[];}catch(e){R2=[];}
+          if(!Array.isArray(L2))L2=[];if(!Array.isArray(R2))R2=[];
           var ch2=false;R2.forEach(function(x){if(!L2.some(function(y){return y.ts===x.ts&&y.txt===x.txt;})){L2.push(x);ch2=true;}});
           if(ch2){localStorage.setItem(kk,JSON.stringify(L2));n++;}
+        } else if(kk.indexOf('vityazAch::')===0||kk.indexOf('vityazAchOff::')===0){
+          var LA=[],RA=[];try{LA=JSON.parse(loc)||[];}catch(e){LA=[];}try{RA=JSON.parse(remote)||[];}catch(e){RA=[];}
+          if(!Array.isArray(LA))LA=[];if(!Array.isArray(RA))RA=[];
+          var cha=false;RA.forEach(function(x){if(LA.indexOf(x)<0){LA.push(x);cha=true;}});
+          if(cha){localStorage.setItem(kk,JSON.stringify(LA));n++;}
+        } else if(kk==='vityazNotice'||kk==='vityazSgEvents'||kk==='vityazTourney'||kk==='vityazChallenge'||kk==='vityazDuelHist'||kk==='vityazInvites'){
+          var lo2=null,re2=null;try{lo2=JSON.parse(loc)||null;}catch(e){lo2=null;}try{re2=JSON.parse(remote)||null;}catch(e){re2=null;}
+          if(re2&&((re2._t||re2.m||0)>((lo2&&(lo2._t||lo2.m))||0))){localStorage.setItem(kk,remote);n++;cache(kk);}
         }
       }catch(e){}
     });
+    if(curReplaced){try{init();renderAll();}catch(e){}}
+    if(profChanged&&!curUser){try{renderProfileList();}catch(e){}}
     if(cb)cb(true,n);
   }).catch(function(){if(cb)cb(false);});}
   catch(e){if(cb)cb(false);}
 }
-function cloudSync(){if(cloudUrl()&&window.__cloudReady)cloudPull(function(ok){if(ok)cloudPush();});if(curUser){try{gduelNotifyShow();}catch(e){}try{recNotifTick();}catch(e){}}}
+function cloudSync(){if(cloudUrl()&&!fbKey()){fbAutoKey(function(ok){if(ok)cloudPull(function(o2){if(o2)cloudPush();});});return;}if(cloudUrl()&&window.__cloudReady)cloudPull(function(ok){if(ok)cloudPush();});if(curUser){try{gduelNotifyShow();}catch(e){}try{recNotifTick();}catch(e){}}}
 if(cloudUrl()){cloudPull(function(ok){window.__cloudReady=!!ok;if(ok)cloudPush();});}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){var i=$('cloudUrlInp');if(i&&cloudUrl())i.value=cloudUrl();cloudStatRender();});}else{var _ci=$('cloudUrlInp');if(_ci&&cloudUrl())_ci.value=cloudUrl();cloudStatRender();}
-function cloudStatRender(){var s=$('cloudStat');if(!s)return;var u=cloudUrl();s.textContent=u?('Подключено: '+u+' — синхронизация каждые 3 секунды.'):'Облако не подключено. Планер хранит данные только на этом устройстве.';}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){var i=$('cloudUrlInp');if(i&&cloudUrl())i.value=cloudUrl();var j9=$('apiKeyInp');if(j9)j9.value=(localStorage.getItem('vityazApiKey')||'');cloudStatRender();});}else{var _ci=$('cloudUrlInp');if(_ci&&cloudUrl())_ci.value=cloudUrl();var _aj=$('apiKeyInp');if(_aj)_aj.value=(localStorage.getItem('vityazApiKey')||'');cloudStatRender();}
+function cloudStatRender(){var s=$('cloudStat');if(!s)return;var u=cloudUrl();if(!u){s.textContent='Облако не подключено. Планер хранит данные только на этом устройстве.';return;}s.textContent=fbKey()?('Подключено: '+u+' — синхронизация каждые 3 секунды.'):'База указана — ключ подтягивается из облака автоматически.';}
 setInterval(function(){maintCheck();showNotice();sgEventsCheck();cloudSync();},3000);
 
+/* ===== v9: приватный облачный слой (анонимная аутентификация + коды доступа) ===== */
+function fbKey(){try{return (localStorage.getItem('vityazApiKey')||'').trim();}catch(e){return '';}}
+function fbAutoKey(cb){
+  var u=cloudUrl();if(!u){if(cb)cb(false);return;}
+  if(fbKey()){if(cb)cb(true);return;}
+  try{fetch(u+'/vpub/pub.json').then(function(r){return r.json();}).then(function(d){
+    if(d&&d.k){try{localStorage.setItem('vityazApiKey',String(d.k));}catch(e){}
+      var j9=$('apiKeyInp');if(j9)j9.value=String(d.k);
+      if(cb)cb(true);}else if(cb)cb(false);}).catch(function(){if(cb)cb(false);});}catch(e){if(cb)cb(false);}}
+function fbTok(cb){
+  var k=fbKey();if(!k||!cloudUrl()){cb(false);return;}
+  var t=window.__fbT||null;
+  if(t&&t.exp>Date.now()+60000){cb(true);return;}
+  var now=Math.floor(Date.now()/1000);
+  var done=function(tok,ref,exp){window.__fbT={v:tok,exp:(now+exp-120)*1000};try{localStorage.setItem('vityazFbRt',ref);}catch(e){}cb(true);};
+  var post=function(url,body,form){return fetch(url,{method:'POST',headers:form?{'Content-Type':'application/x-www-form-urlencoded'}:{'Content-Type':'application/json'},body:form?body:JSON.stringify(body)}).then(function(r){return r.json();});};
+  var signup=function(){post('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+k,{returnSecureToken:true}).then(function(d){if(d&&d.idToken)done(d.idToken,d.refreshToken,+d.expiresIn||3600);else cb(false);}).catch(function(){cb(false);});};
+  var rt=null;try{rt=localStorage.getItem('vityazFbRt')||'';}catch(e){}
+  if(rt){post('https://securetoken.googleapis.com/v1/token?key='+k,'grant_type=refresh_token&refresh_token='+encodeURIComponent(rt),true).then(function(d){if(d&&d.id_token)done(d.id_token,d.refresh_token,+d.expires_in||3600);else signup();}).catch(signup);}
+  else signup();
+}
+function fbTokP(){return new Promise(function(res){fbTok(function(ok){res(ok?window.__fbT.v:null);});});}
+function fbPath(p){return cloudUrl().replace(/\/+$/,'')+'/'+p+'.json';}
+function fbGet(p,cb){fbTok(function(ok){if(!ok){cb(null);return;}fetch(fbPath(p)+'?auth='+encodeURIComponent(window.__fbT.v)).then(function(r){return r.json();}).then(function(d){cb(d);}).catch(function(){cb(null);});});}
+function fbGetP(p){return fbTokP().then(function(t){if(!t)throw new Error('noauth');return fetch(fbPath(p)+'?auth='+encodeURIComponent(t)).then(function(r){return r.json();});});}
+function fbPutP(p,v){return fbTokP().then(function(t){if(!t)throw new Error('noauth');return fetch(fbPath(p)+'?auth='+encodeURIComponent(t),{method:'PUT',body:JSON.stringify(v===undefined?null:v)});});}
+function fbPatch(p,o,cb){fbTok(function(ok){if(!ok){if(cb)cb(false);return;}fetch(fbPath(p)+'?auth='+encodeURIComponent(window.__fbT.v),{method:'PATCH',body:JSON.stringify(o)}).then(function(){if(cb)cb(true);}).catch(function(){if(cb)cb(false);});});}
+function fbPut(p,v,cb){fbTok(function(ok){if(!ok){if(cb)cb(false);return;}fetch(fbPath(p)+'?auth='+encodeURIComponent(window.__fbT.v),{method:'PUT',body:JSON.stringify(v===undefined?null:v)}).then(function(){if(cb)cb(true);}).catch(function(){if(cb)cb(false);});});}
+function acList(){try{var l=JSON.parse(localStorage.getItem('vityazCodes')||'[]');return Array.isArray(l)?l:[];}catch(e){return [];}}
+function acFor(n){var l=acList();for(var i=0;i<l.length;i++){if(l[i]&&l[i].n===n)return l[i].ac;}return '';}
+function acAdd(n,ac){if(!n||!ac)return;var l=acList().filter(function(x){return x&&x.n!==n;});l.push({n:n,ac:ac});try{localStorage.setItem('vityazCodes',JSON.stringify(l));}catch(e){}try{var m9=acXor(n,ac);if(m9)fbPatch('vreg/'+encodeURIComponent(n),{m:m9,t:Date.now()},null);}catch(e){}}
+function genAC(){var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='AC-';for(var i=0;i<8;i++)o+=s.charAt(Math.floor(Math.random()*s.length));return o;}
+function privLs(kk,n){var m={state:'vityazState2::',notif:'vityazNotif::',ach:'vityazAch::',achOff:'vityazAchOff::'};return m[kk]+n;}
+function mirGet(n){try{return JSON.parse(localStorage.getItem('vityazMir::'+n));}catch(e){return null;}}
+function mirCalc(n){var mr=null;try{mr={p:monthPointsFor(n,new Date().getFullYear(),new Date().getMonth()+1),a:profilePointsFor(n)};}catch(e){mr=null;}
+  if(mr){var c={},s2=null;try{s2=JSON.parse(localStorage.getItem('vityazState2::'+n));}catch(e){}
+    Object.keys((s2&&s2.marks)||{}).forEach(function(d){c[d]=Object.keys(s2.marks[d]).length;});mr.c=c;}
+  return mr;}
+var RULES9='{\n  "rules": {\n    ".read": false,\n    ".write": false,\n    "vpub": { ".read": true, ".write": "auth != null", "pub": { ".read": true, ".write": "auth != null && root.child(\'vadm/uid\').val() === auth.uid" } },\n    "vadm": { ".read": "auth != null", "uid": { ".write": "auth != null && !root.child(\'vadm/uid\').exists()" } },\n    "vreg": { ".read": "auth != null && root.child(\'vadm/uid\').val() === auth.uid", ".write": "auth != null" },\n    "vu": { "$code": { ".read": "auth != null", ".write": "auth != null" } }\n  }\n}';
+function fbUid(){try{var t=window.__fbT;if(!t||!t.v)return '';var p=t.v.split('.')[1];p=p.replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';var j=JSON.parse(atob(p));return j.user_id||j.sub||'';}catch(e){return '';}}
+function mig9(){
+  if(!isAdmin()){alert('Только администратор.');return;}
+  if(!cloudUrl()||!fbKey()){alert('Сначала подключите облако и вставьте ключ веб-API.');return;}
+  fbTok(function(ok){if(!ok){alert('Аутентификация не прошла — проверьте ключ веб-API.');return;}
+    var pl=[];try{pl=JSON.parse(localStorage.getItem('vityazProfiles')||'[]');}catch(e){}
+    if(!Array.isArray(pl)||!pl.length){alert('Профилей нет.');return;}
+    var lines=[];var pend=0,errs=0;
+    function st7(){pend--;if(pend<=0)fin();}
+    function fin(){alert('Миграция завершена'+(errs?(' с ошибками: '+errs+' запросов не прошло — проверьте правила v9.7'):'')+'. КОДЫ ДОСТУПА — сохраните и раздайте:\n\n'+lines.join('\n'));}
+    var uid=fbUid();
+    if(uid){pend++;fbPut('vadm/uid',uid,function(o){if(!o)errs++;st7();});}
+    pend++;fbPut('vpub/pub',{k:fbKey()},function(o){if(!o)errs++;st7();});
+    pend++;fbPut('vpub/reg',null,function(){st7();});
+    var cl=pl.map(function(p){var c={};for(var k2 in p)c[k2]=p[k2];delete c.pinHash;if(c.admin)delete c.dev;return c;});
+    pend++;fbPut('vpub/vityazProfiles',cl,function(o){if(!o)errs++;st7();});
+    pl.forEach(function(p){if(!p||!p.n)return;
+      var ac=acFor(p.n)||genAC();acAdd(p.n,ac);
+      var enc9=encodeURIComponent(ac);
+      pend++;fbPut('vu/'+enc9+'/prof',{n:p.n,pinHash:p.pinHash||''},function(o){if(!o)errs++;st7();});
+      var st=null;try{st=JSON.parse(localStorage.getItem('vityazState2::'+p.n));}catch(e){}
+      if(st){pend++;fbPut('vu/'+enc9+'/state',st,function(o){if(!o)errs++;st7();});}
+      ['notif','ach','achOff'].forEach(function(kk){var v=null;try{v=JSON.parse(localStorage.getItem(privLs(kk,p.n)));}catch(e){}
+        if(v){pend++;fbPut('vu/'+enc9+'/'+kk,v,function(o){if(!o)errs++;st7();});}});
+      var g=null;try{g=JSON.parse(localStorage.getItem('vityazGames::'+p.n));}catch(e){}
+      if(g){pend++;fbPut('vpub/gm/'+encodeURIComponent(p.n),g,function(o){if(!o)errs++;st7();});}
+      var mr=null;try{mr=mirCalc(p.n);}catch(e){}
+      if(mr){pend++;fbPut('vpub/mir/'+encodeURIComponent(p.n),mr,function(o){if(!o)errs++;st7();});}
+      lines.push(p.n+' → '+ac);
+    });
+    if(pend<=0)fin();
+  });
+}
+function acXor(n,ac,dec){var k=(fbKey()||'vityazReg')+'::vityazReg';
+  var s=dec?String(ac||''):(n+'\u0001'+ac);var o='';
+  for(var i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));
+  if(dec){var ix=o.indexOf('\u0001');return ix<0?'':o.slice(ix+1);}return o;}
+function codesShow(){fbGet('vreg',function(d){var rows=[],seen={};
+    acList().forEach(function(x){if(x&&x.n){seen[x.n]=1;rows.push([x.n,x.ac]);}});
+    if(d)Object.keys(d).forEach(function(en){var n='';try{n=decodeURIComponent(en);}catch(e){n=en;}
+      if(seen[n])return;var dec='';try{dec=acXor(n,(d[en]&&d[en].m)||'',true);}catch(e){}
+      if(/^AC-[A-Z0-9]{8}$/.test(dec)){seen[n]=1;rows.push([n,dec]);}});
+    rows.sort(function(a,b){return a[0]<b[0]?-1:(a[0]>b[0]?1:0);});
+    alert(rows.length?('Реестр кодов доступа (все устройства):\n\n'+rows.map(function(x){return x[0]+' → '+x[1];}).join('\n')):'Реестр пуст. Запустите миграцию или проверьте облако.');});}
+function cloudPush(cb){
+  var u=cloudUrl();if(!u){if(cb)cb(false);return;}
+  if(!fbKey()){fbAutoKey(function(ok){if(ok)cloudPush(cb);else if(cb)cb(false);});return;}
+  window.__pushedCache=window.__pushedCache||{};
+  if(curUser&&!acFor(curUser)&&!window.__acAsked){window.__acAsked=true;
+    var ac0=prompt('Профиль «'+curUser+'» без кода доступа. Введите код (AC-…), выданный админом, — без него личные данные не синхронизируются:');
+    if(ac0){ac0=ac0.trim().toUpperCase();if(/^AC-[A-Z0-9]{8}$/.test(ac0)){acAdd(curUser,ac0);window.__acAsked=false;}}}
+  var pubKs=['vityazDead','vityazSgEvents','vityazNotice','vityazMaint','vityazDuelMap','vityazGameDuels','vityazTourney','vityazChallenge','vityazDuelHist','vityazInvites'];
+  var tasks=0,done=0,fail=false;
+  function fin(ok){done++;if(ok===false)fail=true;if(done>=tasks&&cb){cb(!fail);cb=null;}}
+  function post(path,obj){tasks++;fbPatch(path,obj,function(ok){
+    Object.keys(obj).forEach(function(k2){try{window.__pushedCache[k2]=localStorage.getItem(k2);}catch(e){}});
+    fin(ok);});}
+  var pubs={};
+  pubKs.forEach(function(kk){var v=null;try{v=localStorage.getItem(kk);}catch(e){}
+    if(v!=null&&window.__pushedCache[kk]!==v){try{pubs[kk]=JSON.parse(v);}catch(e){pubs[kk]=v;}}});
+  if(Object.keys(pubs).length)post('vpub',pubs);
+  var pl=[];try{pl=JSON.parse(localStorage.getItem('vityazProfiles')||'[]');}catch(e){}
+  if(Array.isArray(pl)&&pl.length){
+    var cl=[],chp=false;
+    pl.forEach(function(p){if(!p||!p.n)return;var c={};for(var k2 in p)c[k2]=p[k2];delete c.pinHash;
+      if(window.__pushedCache['vityazProfiles']!==JSON.stringify(cl.concat([c])))chp=true;cl.push(c);});
+    if(chp)post('vpub/vityazProfiles',cl);
+  }
+  acList().forEach(function(c9){if(!c9||!c9.ac)return;
+    var po={},any=false;
+    ['state','notif','ach','achOff'].forEach(function(kk){var key=privLs(kk,c9.n),v=null;try{v=localStorage.getItem(key);}catch(e){}
+      if(v!=null){if(window.__pushedCache[key]===v)return;try{po[kk]=JSON.parse(v);}catch(e){po[kk]=v;}any=true;}});
+    if(any)post('vu/'+encodeURIComponent(c9.ac),po);});
+  var gn=null;try{gn=JSON.parse(localStorage.getItem('vityazGames::'+(curUser||'')));}catch(e){}
+  if(curUser&&gn&&window.__pushedCache['#gm']!==JSON.stringify(gn)){window.__pushedCache['#gm']=JSON.stringify(gn);post('vpub/gm/'+encodeURIComponent(curUser),gn);}
+  if(curUser){var mr=null;try{mr=mirCalc(curUser);}catch(e){}
+    if(mr&&window.__pushedCache['#mir']!==JSON.stringify(mr)){window.__pushedCache['#mir']=JSON.stringify(mr);post('vpub/mir/'+encodeURIComponent(curUser),mr);}}
+  if(tasks===0&&cb){cb(true);}
+}
+function cloudPull(cb){
+  var u=cloudUrl();if(!u){if(cb)cb(false);return;}
+  if(!fbKey()){fbAutoKey(function(ok){if(ok)cloudPull(cb);else if(cb)cb(false);});return;}
+  fbGet('vpub',function(pub){
+    if(pub===undefined||pub===null){window.__cloudReady=true;if(cb)cb(true,0);return;}
+    if(pub.error){if(cb)cb(false,'denied');return;}
+    window.__cloudReady=true;var n=0,profChanged=false;
+    var PL=[];try{PL=JSON.parse(localStorage.getItem('vityazProfiles')||'[]');}catch(e){}
+    if(!Array.isArray(PL))PL=[];
+    var PR=pub.vityazProfiles;if(!Array.isArray(PR))PR=[];
+    var __dead=deadGet();PL=PL.filter(function(p){return p&&p.n&&(__dead[p.n]===undefined||deadAlive(p.n,p._t));});
+    var byN={};PL.forEach(function(p){if(p&&p.n)byN[p.n]=p;});
+    PR.forEach(function(p2){if(!p2||!p2.n||(__dead[p2.n]!==undefined&&!deadAlive(p2.n,p2._t)))return;var l1=byN[p2.n];
+      if(!l1){PL.push(p2);byN[p2.n]=p2;profChanged=true;return;}
+      if((p2._t||0)>(l1._t||0)){var np={};for(var k3 in p2)np[k3]=p2[k3];if(l1.pinHash)np.pinHash=l1.pinHash;
+        PL=PL.map(function(q){return q.n===p2.n?np:q;});byN[p2.n]=np;profChanged=true;}});
+    if(profChanged){try{localStorage.setItem('vityazProfiles',JSON.stringify(PL));}catch(e){}
+      try{profiles=JSON.parse(localStorage.getItem('vityazProfiles')||'[]');}catch(e){}
+      try{if(!curUser)renderProfileList();}catch(e){}}
+    ['vityazDead','vityazSgEvents','vityazNotice','vityazMaint','vityazDuelMap','vityazGameDuels','vityazTourney','vityazChallenge','vityazDuelHist','vityazInvites'].forEach(function(kk){
+      if(pub[kk]===undefined)return;
+      var rem=null;try{rem=JSON.stringify(pub[kk]);}catch(e){return;}
+      var loc=null;try{loc=localStorage.getItem(kk);}catch(e){}
+      if(loc==null){try{localStorage.setItem(kk,rem);n++;}catch(e){}return;}
+      var L2=null,R2=null;try{L2=JSON.parse(loc);}catch(e){L2=null;}try{R2=pub[kk];}catch(e){}
+      var lt=(L2&&L2._t)||0,rt=(R2&&R2._t)||0;
+      if(rt>lt){try{localStorage.setItem(kk,rem);n++;}catch(e){}}
+    });
+    if(pub.mir)Object.keys(pub.mir).forEach(function(en){var nm=null;try{nm=decodeURIComponent(en);}catch(e){}
+      if(nm)try{localStorage.setItem('vityazMir::'+nm,JSON.stringify(pub.mir[en]));}catch(e){}});
+    if(pub.gm)Object.keys(pub.gm).forEach(function(en){var nm=null;try{nm=decodeURIComponent(en);}catch(e){}
+      if(nm)try{localStorage.setItem('vityazGames::'+nm,JSON.stringify(pub.gm[en]));}catch(e){}});
+    var codes=acList(),pc=codes.length,pd=0,chgU=false;
+    function donePriv(){if(cb)cb(true,n);cb=null;}
+    if(!pc){donePriv();return;}
+    codes.forEach(function(c9){if(!c9||!c9.ac){pd++;if(pd>=pc)donePriv();return;}
+      fbGet('vu/'+encodeURIComponent(c9.ac),function(priv){
+        if(priv){['state','notif','ach','achOff'].forEach(function(kk){
+          var r=priv[kk];if(r===undefined||r===null)return;
+          var key=privLs(kk,c9.n),loc=undefined;
+          try{loc=JSON.parse(localStorage.getItem(key));}catch(e){loc=undefined;}
+          var rt=(r&&r._t)||0,lt=(loc&&loc._t)||0;
+          if(loc===undefined||rt>lt){try{localStorage.setItem(key,JSON.stringify(r));n++;if(curUser&&key===ukey())chgU=true;}catch(e){}}
+        });}
+        pd++;if(pd>=pc)donePriv();
+      });});
+    if(chgU){try{init();renderAll();}catch(e){}}
+  });
+}
+function cloudSync(){if(cloudUrl()&&fbKey()&&window.__cloudReady){cloudPull(function(ok){if(ok)cloudPush();});try{liveTouch();}catch(e){}}
+  if(curUser){try{gduelNotifyShow();}catch(e){}try{recNotifTick();}catch(e){}}}
+
 boot();
+
+/* ===== v9.8: живая синхронизация через Server-Sent Events ===== */
+function liveStop(){try{var a=window.__liveSSE;if(a&&a.length){a.forEach(function(s){try{s.close();}catch(e2){}});}}catch(e){}window.__liveSSE=null;window.__liveBusy=false;}
+function liveKick(){if(window.__liveT)return;window.__liveT=setTimeout(function(){window.__liveT=null;try{cloudPull(function(ok){if(ok)cloudPush();});}catch(e){}},1200);}
+function liveTouch(){
+  if(!cloudUrl()||!fbKey())return;
+  if(window.__liveBusy)return;
+  var want=acList().filter(function(c){return c&&c.ac;}).length+1;
+  if(window.__liveSSE){if(want!==(window.__liveWant||0)){liveStop();liveOpen();}return;}
+  liveOpen();
+}
+function liveOpen(){
+  if(!cloudUrl()||!fbKey())return;
+  window.__liveBusy=true;
+  fbTok(function(ok){window.__liveBusy=false;
+    if(!ok)return;
+    liveStop();
+    var t=window.__fbT.v,u=cloudUrl().replace(/\/+$/,'');
+    var paths=['vpub'];acList().forEach(function(c){if(c&&c.ac)paths.push('vu/'+encodeURIComponent(c.ac));});
+    window.__liveWant=paths.length;
+    var arr=[];
+    paths.forEach(function(pth){
+      try{var es=new EventSource(u+'/'+pth+'.json?auth='+encodeURIComponent(t));
+        es.onmessage=liveKick;
+        es.onerror=function(){try{es.close();}catch(e2){}liveStop();setTimeout(liveTouch,12000);};
+        arr.push(es);}catch(e){}
+    });
+    window.__liveSSE=arr;
+  });
+}
 
 /* ===== золотые эффекты: огоньки, ауры, волнистые линии ===== */
 (function(){
@@ -3212,7 +3593,7 @@ var VY_TPL={
 function vyTemplate(t){if(!curUser)return;var st=VY_TPL[t];if(!st)return;var added=0;
  (st.daily||[]).forEach(function(x){
   if(!state.dailyHabits.some(function(h){return vyHname(h)===x;})){
-   state.dailyHabits.push(state.dailyHabits.length&&typeof state.dailyHabits[0]!=='string'?{n:x}:x);added++;}});
+   state.dailyHabits.push(x);added++;}});
  (st.weekly||[]).forEach(function(x){
   if(!state.weeklyHabits.some(function(h){return vyHname(h)===x;})){
    state.weeklyHabits.push({n:x,done:[false,false,false,false,false]});added++;}});
@@ -3241,6 +3622,7 @@ function vyRenderAll(){if(!curUser)return;
  try{vyAchCheck();}catch(e){}}
 setInterval(function(){try{vyTourneyTick();}catch(e){}try{vyHarvest();}catch(e){}},60000);
 /* ==================== END VY ENGINE ==================== */
+if(curUser){setTimeout(function(){try{adminRender();}catch(e){}},0);}
 
 </script>
 <!-- боковое меню -->
@@ -3459,13 +3841,15 @@ function goStep(i){
 }
 function endTour(full){
   clearHl();if(card)card.remove();card=null;
-  if(full&&!done()){
+  if(!done()){
     ls(K_DONE,'1');
-    try{if(typeof grantAch==='function'){grantAch(curUser,'Первые шаги');toast('Ачивка «Первые шаги» выдана!');}
-        else{toast('Ачивка «Первые шаги» получена! Добро пожаловать в планер.');}}catch(e){toast('Ачивка «Первые шаги» получена!');}
+    try{if(curUser&&state&&state.tourDone!==true){state.tourDone=true;save();}}catch(e){}
+    if(full){try{if(typeof grantAch==='function'){grantAch(curUser,'Первые шаги');toast('Ачивка «Первые шаги» выдана!');}
+      else{toast('Ачивка «Первые шаги» получена! Добро пожаловать в планер.');}}catch(e){toast('Ачивка «Первые шаги» получена!');}}
   }
 }
 function startTour(){goStep(-1);}
+function markTourDone(){ls(K_DONE,'1');}
 
 /* ---- 4. Кнопка повторного обучения ---- */
 var fab=document.createElement('button');
@@ -3474,7 +3858,7 @@ fab.textContent='🎓';fab.addEventListener('click',startTour);
 document.body.appendChild(fab);
 
 /* ---- 5. Автозапуск для нового пользователя ---- */
-if(!done())setTimeout(startTour,1400);
+window.vyTour={start:startTour,wasDone:function(){return done();},maybeStart:function(){if(!done())startTour();},markDone:function(){ls(K_DONE,'1');if(curUser&&state&&state.tourDone!==true){state.tourDone=true;try{save();}catch(e){}}}};
 setupMenu();
 })();
 /* ===== конец модуля ===== */
