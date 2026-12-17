@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vityaz Dynasty">
 <link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Vityaz Dynasty — Планер</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@
 body{margin:0;background:radial-gradient(circle at 50% 30%, #3a3d45, var(--bg) 70%);color:var(--text);
   font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
 #wm{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  pointer-events:none!important;z-index:0;opacity:.26;filter:drop-shadow(0 0 22px rgba(212,175,55,.3));color:var(--gold);text-align:center}
+  pointer-events:none !important;z-index:0 !important;opacity:.26;filter:drop-shadow(0 0 22px rgba(212,175,55,.3));color:var(--gold);text-align:center}
 #wm svg{width:300px;opacity:.8}
 #wm .wm-t{font-family:'Cinzel',Georgia,serif;font-size:52px;letter-spacing:.14em;margin-top:8px;
   background:linear-gradient(180deg,#f7e6a8,#d4af37);-webkit-background-clip:text;background-clip:text;
@@ -174,16 +175,16 @@ tr.t_done td:nth-child(2){text-decoration:line-through}
 .logo{position:relative}
 .logo > svg{animation:crownPulse 4s ease-in-out infinite alternate}
 @keyframes crownPulse{from{filter:drop-shadow(0 0 8px rgba(233,199,101,.45))}to{filter:drop-shadow(0 0 18px rgba(233,199,101,.9))}}
-.spark{position:absolute;pointer-events:none!important;color:#f7dc86;font-size:13px;line-height:1;
+.spark{position:absolute;pointer-events:none;color:#f7dc86;font-size:13px;line-height:1;
   text-shadow:0 0 8px rgba(233,199,101,.95),0 0 16px rgba(212,175,55,.6);
   animation:sparkTw 4.5s ease-in-out infinite}
 @keyframes sparkTw{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
-#auras{position:fixed;inset:0;pointer-events:none!important;z-index:0;overflow:hidden}
+#auras{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .aura{position:absolute;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(212,175,55,.13),rgba(212,175,55,0) 70%);
   filter:blur(18px);animation:auraFloat ease-in-out infinite alternate}
 @keyframes auraFloat{from{transform:translate(-40px,-30px) scale(1)}to{transform:translate(50px,45px) scale(1.18)}}
-#waves{position:fixed;inset:0;pointer-events:none!important;z-index:0;overflow:hidden}
+#waves{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .wwrap{position:absolute;pointer-events:none}
 .wave{position:absolute;left:0;top:0;animation:waveMove linear infinite,wavePulse ease-in-out infinite}
 .wave.wv{animation-name:waveMoveY,wavePulse}
@@ -192,7 +193,7 @@ tr.t_done td:nth-child(2){text-decoration:line-through}
 @keyframes wavePulse{0%,100%{opacity:.85}50%{opacity:1}}
 .wave svg{display:block;width:100%;height:100%;
   filter:drop-shadow(0 0 3px rgba(255,236,170,.95)) drop-shadow(0 0 9px rgba(233,199,101,.9)) drop-shadow(0 0 22px rgba(212,175,55,.55))}
-#ffLayer{position:fixed;inset:0;pointer-events:none!important;z-index:0;overflow:hidden}
+#ffLayer{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .ff{position:absolute;pointer-events:none;animation:ffDrift ease-in-out infinite alternate}
 .ff i{display:block;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,#fff3c4 0%,#f0d060 45%,rgba(212,175,55,0) 72%);
@@ -201,7 +202,7 @@ tr.t_done td:nth-child(2){text-decoration:line-through}
 @keyframes ffDrift{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
 @keyframes ffFlick{from{opacity:.12;transform:scale(.7)}to{opacity:.95;transform:scale(1.3)}}
 /* плавающие золотые иконки */
-#iconLayer{position:fixed;inset:0;pointer-events:none!important;z-index:0;overflow:hidden}
+#iconLayer{position:fixed;inset:0;pointer-events:none !important;z-index:0 !important;overflow:hidden}
 .gicon{position:absolute;pointer-events:none;
   filter:drop-shadow(0 0 8px rgba(212,175,55,.5)) drop-shadow(0 0 18px rgba(212,175,55,.3));
   animation:iconDrift ease-in-out infinite alternate}
@@ -807,7 +808,7 @@ function discoverProfiles(){
   var names=[],i,sk,pre='vityazState2::';
   try{for(i=0;i<localStorage.length;i++){sk=localStorage.key(i);
     if(sk&&sk.indexOf(pre)===0){var n=sk.slice(pre.length);if(n&&names.indexOf(n)<0)names.push(n);}}}catch(e){}
-  try{if(localStorage.getItem('vityazState2')&&names.indexOf('Vityaz')<0)names.push('Vityaz');}catch(e){}
+  try{if(localStorage.getItem('vityazState2')&&names.indexOf('Vityaz')<0&&adminDevice())names.push('Vityaz');}catch(e){}
   try{var dd2=deadGet();names=names.filter(function(nn){return !(nn in dd2);});}catch(e){}
   return names;}
 function loadProfiles(){var id=devId();
@@ -815,7 +816,7 @@ function loadProfiles(){var id=devId();
   if(!Array.isArray(profiles))profiles=[];
   var seen={},out=[];
   profiles.forEach(function(p){if(!p||!p.n||seen[p.n])return;seen[p.n]=1;if(!p.dev&&p.n!=='Vityaz')p.dev=id;out.push(p);});
-  discoverProfiles().forEach(function(n){if(!seen[n]){seen[n]=1;out.push({n:n,admin:n==='Vityaz',dev:id});}});
+  discoverProfiles().forEach(function(n){if(!seen[n]){seen[n]=1;var q={n:n,admin:n==='Vityaz'};if(n!=='Vityaz')q.dev=id;out.push(q);}});
   profiles=out;
   var ad=profiles.filter(function(x){return x.n==='Vityaz';})[0];
   if(ad){ad.admin=true;if(ad.blocked)ad.blocked=false;if(ad.pinHash===LEGACY_MASTER){if(adminDevice()){delete ad.pinHash;}}}
@@ -1977,6 +1978,8 @@ function enterProfile(n){var p=profiles.filter(function(x){return x.n===n;})[0];
     if(__td||__old){window.vyTour.markDone();}else{setTimeout(window.vyTour.start,1600);}}}
 function logout(){curUser=null;try{localStorage.removeItem('vityazCur');localStorage.removeItem('vityazLastPf');}catch(e){}try{var ch=$('profChip');if(ch)ch.innerHTML='';}catch(e2){}showLogin();}
 function adminDevice(){var ok=false;try{ok=localStorage.getItem('vityazAdminDevice')==='1';}catch(e){}
+  // v9.8.2: админ-устройство — только по явному флагу (ставится после входа в «Vityaz» по коду),
+  // без эвристик по dev — иначе на чужом устройстве профиль админа признавался бы своим
   return ok;}
 function renderProfileList(){var el=$('pfList');if(!el)return;
   el.innerHTML=profiles.filter(function(p){return p.admin?adminDevice():(p.dev===devId()||!p.dev);}).map(function(p){return '<div class="pf-row"><button type="button" class="pf-btn" data-act="enterPf" data-n="'+esc(p.n)+'"><span class="pf-ava">'+esc(p.n.charAt(0).toUpperCase())+'</span><span class="pf-nm">'+esc(p.n)+(p.n===vyChamp()?' 👑':'')+(p.admin?' <i class=\"pf-adm\">админ</i>':'')+(p.blocked?' <i class=\"pf-adm\">🔒</i>':'')+' <i class=\"rank-badge sm\">'+rankOf(profilePointsFor(p.n)).r[1]+'</i></span></button>'+(p.admin?'':'<button type="button" class="x" data-act="delPf" data-n="'+esc(p.n)+'" title="Удалить профиль">×</button>')+'</div>';}).join('');}
@@ -2916,7 +2919,7 @@ function mig9(){
     if(uid){pend++;fbPut('vadm/uid',uid,function(o){if(!o)errs++;st7();});}
     pend++;fbPut('vpub/pub',{k:fbKey()},function(o){if(!o)errs++;st7();});
     pend++;fbPut('vpub/reg',null,function(){st7();});
-    var cl=pl.map(function(p){var c={};for(var k2 in p)c[k2]=p[k2];delete c.pinHash;return c;});
+    var cl=pl.map(function(p){var c={};for(var k2 in p)c[k2]=p[k2];delete c.pinHash;if(c.admin)delete c.dev;return c;});
     pend++;fbPut('vpub/vityazProfiles',cl,function(o){if(!o)errs++;st7();});
     pl.forEach(function(p){if(!p||!p.n)return;
       var ac=acFor(p.n)||genAC();acAdd(p.n,ac);
