@@ -3863,5 +3863,27 @@ setupMenu();
 })();
 /* ===== конец модуля ===== */
 </script>
+<script>
+(function(){
+  var bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:8px;white-space:pre-wrap;max-height:35%;overflow:auto;pointer-events:none;';
+  document.body.appendChild(bar);
+  window.addEventListener('error', function(e){
+    bar.textContent += 'ОШИБКА: ' + e.message + ' (строка ' + e.lineno + ')\n';
+  });
+  function fixLayers(){
+    document.querySelectorAll('*').forEach(function(el){
+      var s = getComputedStyle(el);
+      if ((s.position === 'fixed' || s.position === 'absolute') && Number(s.zIndex) > 0) {
+        if (!el.querySelector('button, input, select, textarea, a, label')) {
+          el.style.pointerEvents = 'none';
+        }
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', fixLayers);
+  setTimeout(fixLayers, 2000);
+})();
+</script>
 </body>
 </html>
