@@ -3,6 +3,8 @@ package com.vityazplaner.app
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
+import android.util.Log
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebSettings
@@ -18,9 +20,21 @@ class MainActivity : AppCompatActivity() {
         setContentView(webView)
 
         webView.webViewClient = WebViewClient()
-        webView.settings.javaScriptEnabled = true
-        webView.settings.domStorageEnabled = true
-        webView.settings.cacheMode = WebSettings.LOAD_DEFAULT
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
+                Log.d("VityazWeb", "${message.message()} @ ${message.sourceLocator()}")
+                return true
+            }
+        }
+        webView.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            allowFileAccess = true
+            allowContentAccess = true
+            cacheMode = WebSettings.LOAD_DEFAULT
+            mediaPlaybackRequiresUserGesture = false
+        }
         webView.visibility = View.VISIBLE
 
         if (savedInstanceState != null) {
